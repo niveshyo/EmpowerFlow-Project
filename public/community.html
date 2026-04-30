@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WellBeing+ | Community</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <style>
+        :root { --bg-main: #f8fafc; --bg-card: #ffffff; --text-main: #0f172a; --text-muted: #64748b; --border-color: #e2e8f0; }
+        [data-theme="dark"] { --bg-main: #0f172a; --bg-card: #1e293b; --text-main: #f8fafc; --text-muted: #94a3b8; --border-color: #334155; }
+        body { background: var(--bg-main) !important; color: var(--text-main) !important; transition: all 0.3s ease; }
+        [data-theme="dark"] .glass-panel, [data-theme="dark"] .sidebar-premium, [data-theme="dark"] .sidebar-card, [data-theme="dark"] .post-card, [data-theme="dark"] .leaderboard-item, [data-theme="dark"] input, [data-theme="dark"] textarea { background: var(--bg-card) !important; border-color: var(--border-color) !important; color: var(--text-main) !important; }
+        [data-theme="dark"] h1, [data-theme="dark"] h2, [data-theme="dark"] h3, [data-theme="dark"] .nav-link span, [data-theme="dark"] .brand span, [data-theme="dark"] strong, [data-theme="dark"] .post-card span { color: var(--text-main) !important; }
+        [data-theme="dark"] p, [data-theme="dark"] label { color: var(--text-muted) !important; }
+        [data-theme="dark"] .nav-link:hover { background: #334155 !important; }
+
+        .post-card { background: var(--bg-card); border-radius: 16px; padding: 25px; margin-bottom: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.03); border: 1px solid var(--border-color); transition: transform 0.2s, box-shadow 0.2s; position: relative; overflow: hidden; }
+        .post-card:hover { transform: translateY(-2px); box-shadow: 0 10px 25px rgba(0,0,0,0.06); }
+        .post-accent { position: absolute; left: 0; top: 0; bottom: 0; width: 4px; }
+        .avatar { width: 45px; height: 45px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1.2rem; color: white; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        .helpful-btn { background: var(--bg-card); border: 1px solid var(--border-color); padding: 8px 16px; border-radius: 50px; cursor: pointer; display: flex; align-items: center; gap: 8px; color: var(--text-muted); font-weight: 600; font-size: 0.85rem; transition: all 0.2s; }
+        .helpful-btn:hover { background: var(--bg-main); border-color: var(--text-muted); color: var(--text-main); }
+        .helpful-btn.voted { background: rgba(16, 185, 129, 0.1) !important; border-color: #10b981 !important; color: #10b981 !important; }
+        .leaderboard-item { display: flex; justify-content: space-between; align-items: center; padding: 12px 15px; background: var(--bg-main); border-radius: 12px; margin-bottom: 10px; border: 1px solid var(--border-color); }
+        .rank-badge { width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 800; color: white; }
+    </style>
+</head>
+<body>
+    <div class="dashboard-wrapper">
+        <aside class="sidebar-premium">
+            <div class="brand"><div class="logo-icon"><i data-lucide="shield-check"></i></div><span>WellBeing+</span></div>
+            
+            <nav class="nav-menu">
+                <a href="/" class="nav-link"><i data-lucide="home"></i> <span>Home Portal</span></a>
+                <a href="/dashboard" class="nav-link"><i data-lucide="layout-grid"></i> <span>Dashboard</span></a>
+                <a href="/insights" class="nav-link"><i data-lucide="pie-chart"></i> <span>Team Insights</span></a>
+                <a href="/resources" class="nav-link"><i data-lucide="book-open"></i> <span>Resources</span></a>
+                <a href="/community" class="nav-link active"><i data-lucide="users"></i> <span>Community</span></a>
+                <a href="/gallery.html" class="nav-link"><i data-lucide="image"></i> <span>Gallery</span></a>
+                <a href="/converter.html" class="nav-link"><i data-lucide="dollar-sign"></i> <span>Stipend Calc</span></a>
+                <a href="/feedback" class="nav-link"><i data-lucide="message-square"></i> <span>Feedback</span></a>
+            </nav>
+
+            <div style="margin-top: auto;">
+                <button id="themeToggleBtn" style="background: none; border: 1px solid var(--border-color); color: var(--text-muted); width: 100%; padding: 10px; border-radius: 8px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: 15px; font-weight: 600; transition: all 0.2s;"></button>
+                <div class="sidebar-card"><p>Status: <span style="color: var(--accent-green);">Secure</span></p><div class="status-online">Employee Access</div></div>
+            </div>
+        </aside>
+
+        <main class="main-stage">
+            <header class="stage-header" style="margin-bottom: 30px;"><div><h1 style="font-size: 2rem;">Team Community</h1><p>Share tips, ask questions, and support your colleagues.</p></div></header>
+
+            <div style="display: grid; grid-template-columns: 1fr 2fr; gap: 40px; align-items: flex-start;">
+                <div style="display: flex; flex-direction: column; gap: 30px;">
+                    <div class="glass-panel entry-box-premium" style="padding: 30px; margin: 0;">
+                        <div style="text-align: center; margin-bottom: 25px;"><div style="width: 45px; height: 45px; background: rgba(59, 130, 246, 0.1); color: #3b82f6; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 10px;"><i data-lucide="edit-3" size="24"></i></div><h2 style="font-size: 1.4rem; margin-bottom: 5px;">Share a Post</h2></div>
+                        <form action="/submit-post" method="POST" class="premium-form">
+                            <div class="input-field-wrapper" style="margin-bottom: 15px;"><label style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; font-weight: 700;"><i data-lucide="user" size="14"></i> Display Name</label><input type="text" name="author" placeholder="Leave blank to post anonymously" style="width: 100%; padding: 12px; border-radius: 10px; border: 1px solid var(--border-color); background: var(--bg-main); outline: none;"></div>
+                            <div class="input-field-wrapper" style="margin-bottom: 20px;"><label style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; font-weight: 700;"><i data-lucide="message-square" size="14"></i> Message</label><textarea name="content" rows="4" placeholder="What's on your mind?" style="width: 100%; padding: 12px; border-radius: 10px; border: 1px solid var(--border-color); background: var(--bg-main); resize: none; outline: none;" required></textarea></div>
+                            <button type="submit" class="submit-btn-premium" style="width: 100%; padding: 12px; display: flex; justify-content: center; align-items: center; gap: 8px;">Post to Wall <i data-lucide="send" size="16"></i></button>
+                        </form>
+                    </div>
+                    <div class="glass-panel" style="padding: 25px;">
+                        <h3 style="margin: 0 0 15px 0; font-size: 1.1rem; display: flex; align-items: center; gap: 8px;"><i data-lucide="award" style="color: #f59e0b;"></i> Top Contributors</h3>
+                        <p style="font-size: 0.85rem; margin-bottom: 20px;">Employees with the most helpful advice.</p>
+                        <div id="leaderboardList"></div>
+                    </div>
+                </div>
+                <div id="communityFeed" style="display: flex; flex-direction: column;"></div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        lucide.createIcons();
+        const themeBtn = document.getElementById('themeToggleBtn');
+        function updateThemeUI(theme) { themeBtn.innerHTML = theme === 'dark' ? `<i data-lucide="sun"></i> <span>Light Mode</span>` : `<i data-lucide="moon"></i> <span>Dark Mode</span>`; lucide.createIcons(); }
+        const currentTheme = localStorage.getItem('theme') || 'light';
+        if (currentTheme === 'dark') { document.documentElement.setAttribute('data-theme', 'dark'); }
+        updateThemeUI(currentTheme);
+        themeBtn.addEventListener('click', () => { let targetTheme = document.documentElement.getAttribute('data-theme') !== 'dark' ? 'dark' : 'light'; document.documentElement.setAttribute('data-theme', targetTheme); localStorage.setItem('theme', targetTheme); updateThemeUI(targetTheme); });
+
+        const avatarColors = ['#ef4444', '#f97316', '#f59e0b', '#10b981', '#06b6d4', '#3b82f6', '#8b5cf6', '#d946ef'];
+        function getColorForName(name) { if (!name || name === 'Anonymous') return '#94a3b8'; let hash = 0; for (let i = 0; i < name.length; i++) hash = name.charCodeAt(i) + ((hash << 5) - hash); return avatarColors[Math.abs(hash) % avatarColors.length]; }
+
+        async function loadPosts() {
+            const res = await fetch('/api/community'); const posts = await res.json();
+            const feed = document.getElementById('communityFeed'); const leaderboardList = document.getElementById('leaderboardList'); feed.innerHTML = '';
+            if(posts.length === 0) {
+                feed.innerHTML = `<div style="padding: 60px 30px; text-align: center; border: 2px dashed var(--border-color); border-radius: 20px;"><div style="width: 60px; height: 60px; background: var(--bg-card); color: var(--text-muted); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px;"><i data-lucide="users" size="30"></i></div><h3 style="margin: 0 0 10px; font-size: 1.3rem;">No Posts Yet</h3><p style="margin: 0;">Be the first to share a thought or support your team!</p></div>`;
+                leaderboardList.innerHTML = '<p style="font-size: 0.85rem; text-align: center;">No points awarded yet.</p>'; lucide.createIcons(); return;
+            }
+            const userKarma = {}; posts.forEach(p => { if (p.author !== 'Anonymous' && p.helpfulScore > 0) { userKarma[p.author] = (userKarma[p.author] || 0) + p.helpfulScore; } });
+            const topUsers = Object.entries(userKarma).sort((a,b) => b[1] - a[1]).slice(0, 3);
+            if (topUsers.length === 0) { leaderboardList.innerHTML = '<p style="font-size: 0.85rem; text-align: center; padding: 10px; background: var(--bg-main); border-radius: 8px;">Upvote a colleague to start the leaderboard!</p>'; } else { leaderboardList.innerHTML = topUsers.map((user, index) => { const rankColors = ['#f59e0b', '#94a3b8', '#d97706']; return `<div class="leaderboard-item"><div style="display: flex; align-items: center; gap: 10px;"><div class="rank-badge" style="background: ${rankColors[index] || '#cbd5e1'};">${index + 1}</div><span style="font-weight: 700; font-size: 0.9rem;">${user[0]}</span></div><span style="background: rgba(22, 163, 74, 0.1); color: #16a34a; padding: 4px 10px; border-radius: 50px; font-size: 0.75rem; font-weight: 800;">${user[1]} pts</span></div>`; }).join(''); }
+            posts.slice().reverse().forEach(post => {
+                const card = document.createElement('div'); card.className = 'post-card'; const userColor = getColorForName(post.author); const initial = post.author === 'Anonymous' ? 'A' : post.author.charAt(0).toUpperCase(); const isVoted = post.helpfulScore > 0 ? 'voted' : '';
+                card.innerHTML = `<div class="post-accent" style="background: ${userColor};"></div><div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;"><div style="display: flex; align-items: center; gap: 15px;"><div class="avatar" style="background: ${userColor};">${initial}</div><div><span style="font-weight: 800; display: block; font-size: 1.05rem;">${post.author}</span><span style="font-size: 0.8rem; color: var(--text-muted); font-weight: 500;">${post.date}</span></div></div></div><p style="line-height: 1.7; margin-bottom: 20px; font-size: 1rem;">${post.content}</p><div style="display: flex; justify-content: flex-end;"><button class="helpful-btn ${isVoted}" onclick="upvotePost('${post.id}', this)"><i data-lucide="thumbs-up" size="16"></i> Helpful (<span class="score-num">${post.helpfulScore}</span>)</button></div>`;
+                feed.appendChild(card);
+            });
+            lucide.createIcons();
+        }
+
+        async function upvotePost(postId, btnElement) { const res = await fetch('/like-post', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ postId }) }); const data = await res.json(); if(data.success) { btnElement.querySelector('.score-num').innerText = data.newScore; btnElement.classList.add('voted'); setTimeout(loadPosts, 500); } }
+        loadPosts();
+    </script>
+</body>
+</html>

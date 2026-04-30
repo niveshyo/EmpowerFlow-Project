@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WellBeing+ | Action Plan</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body style="background: #f8fafc;">
+    <div class="dashboard-wrapper">
+        
+        <aside class="sidebar-premium">
+            <div class="brand">
+                <div class="logo-icon"><i data-lucide="shield-check"></i></div>
+                <span>WellBeing+</span>
+            </div>
+            <nav class="nav-menu">
+                <a href="/" class="nav-link"><i data-lucide="home"></i> <span>Home Portal</span></a>
+                <a href="/dashboard" class="nav-link"><i data-lucide="layout-grid"></i> <span>Dashboard</span></a>
+                <a href="/insights" class="nav-link"><i data-lucide="pie-chart"></i> <span>Team Insights</span></a>
+                <a href="/resources" class="nav-link"><i data-lucide="book-open"></i> <span>Resources</span></a>
+                <a href="/community" class="nav-link"><i data-lucide="users"></i> <span>Community</span></a>
+                <a href="/feedback" class="nav-link"><i data-lucide="message-square"></i> <span>Feedback</span></a>
+            </nav>
+            <div class="sidebar-card">
+                <p>Status: <span style="color: var(--accent-green);">Secure</span></p>
+                <div class="status-online">AI Action Plan Live</div>
+            </div>
+        </aside>
+
+        <main class="main-stage centered-flex" style="flex-direction: column; align-items: center; padding-top: 50px;">
+            
+            <div id="dynamicHeader" style="text-align: center; margin-bottom: 40px; animation: slideUp 0.5s ease-out;">
+                </div>
+
+            <div id="dynamicResources" style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; width: 100%; max-width: 800px; animation: slideUp 0.7s ease-out;">
+                </div>
+
+            <a href="/" style="margin-top: 40px; text-decoration: none; color: #64748b; font-weight: 600; display: flex; align-items: center; gap: 8px; transition: color 0.2s;">
+                <i data-lucide="arrow-left"></i> Return to Home
+            </a>
+
+        </main>
+    </div>
+
+    <script>
+        lucide.createIcons();
+
+        // 1. Grab score and reason from URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const aiScore = parseInt(urlParams.get('score')) || 5; 
+        const aiReason = urlParams.get('reason') || 'General';
+
+        const headerDiv = document.getElementById('dynamicHeader');
+        const resourcesDiv = document.getElementById('dynamicResources');
+
+        // 2. Logic Engine
+        if (aiScore >= 8) {
+            headerDiv.innerHTML = `
+                <div style="display: inline-flex; align-items: center; justify-content: center; width: 80px; height: 80px; border-radius: 50%; background: #fee2e2; color: #dc2626; margin-bottom: 20px;">
+                    <i data-lucide="alert-circle" size="40"></i>
+                </div>
+                <h1 style="font-size: 2.5rem; color: #0f172a; margin-bottom: 10px;">AI Score: ${aiScore}/10</h1>
+                <p style="color: #64748b; font-size: 1.1rem; max-width: 500px; margin: 0 auto;">Our system detected severe stress related to <b>${aiReason}</b>. Please utilize these specific support channels immediately.</p>
+            `;
+
+            // DYNAMIC RESOURCES BASED ON REASON
+            if (aiReason === 'Interpersonal') {
+                resourcesDiv.innerHTML = `
+                    <div class="glass-panel" style="padding: 25px; border-left: 4px solid #dc2626;">
+                        <h3 style="color: #0f172a; margin: 0 0 10px;"><i data-lucide="shield-alert" style="color: #dc2626; margin-right: 8px;"></i> HR Grievance Portal</h3>
+                        <p style="color: #64748b; font-size: 0.9rem; margin-bottom: 15px;">Report toxic behavior, bullying, or harassment securely and anonymously.</p>
+                        <a href="/feedback" style="text-decoration: none;"><button class="submit-btn-premium" style="background: #dc2626; width: 100%; padding: 10px;">File a Report</button></a>
+                    </div>
+                `;
+            } else if (aiReason === 'Workload') {
+                 resourcesDiv.innerHTML = `
+                    <div class="glass-panel" style="padding: 25px; border-left: 4px solid #ea580c;">
+                        <h3 style="color: #0f172a; margin: 0 0 10px;"><i data-lucide="clock" style="color: #ea580c; margin-right: 8px;"></i> Burnout & Deadlines</h3>
+                        <p style="color: #64748b; font-size: 0.9rem; margin-bottom: 15px;">You are overworked. Read our policy on pushing back deadlines and taking mandatory time off.</p>
+                        <a href="/resources?score=${aiScore}" style="text-decoration: none;"><button class="submit-btn-premium" style="background: #ea580c; width: 100%; padding: 10px;">View Policies</button></a>
+                    </div>
+                `;
+            } else if (aiReason === 'Health') {
+                 resourcesDiv.innerHTML = `
+                    <div class="glass-panel" style="padding: 25px; border-left: 4px solid #8b5cf6;">
+                        <h3 style="color: #0f172a; margin: 0 0 10px;"><i data-lucide="activity" style="color: #8b5cf6; margin-right: 8px;"></i> Medical Support</h3>
+                        <p style="color: #64748b; font-size: 0.9rem; margin-bottom: 15px;">Your health comes first. Take a sick day and utilize our guided physical recovery tools.</p>
+                        <a href="/resources?score=${aiScore}" style="text-decoration: none;"><button class="submit-btn-premium" style="width: 100%; padding: 10px;">Access Health Tools</button></a>
+                    </div>
+                `;
+            } else {
+                 // General Fallback
+                 resourcesDiv.innerHTML = `
+                    <div class="glass-panel" style="padding: 25px; border-left: 4px solid #dc2626;">
+                        <h3 style="color: #0f172a; margin: 0 0 10px;"><i data-lucide="life-buoy" style="color: #dc2626; margin-right: 8px;"></i> Immediate Help</h3>
+                        <p style="color: #64748b; font-size: 0.9rem; margin-bottom: 15px;">Access our full library of crisis intervention and mental health resources.</p>
+                        <a href="/resources?score=${aiScore}" style="text-decoration: none;"><button class="submit-btn-premium" style="background: #dc2626; width: 100%; padding: 10px;">View Resources</button></a>
+                    </div>
+                `;
+            }
+            
+            // ALWAYS add the hotline for High Stress
+            resourcesDiv.innerHTML += `
+                <div class="glass-panel" style="padding: 25px; border-left: 4px solid #dc2626;">
+                    <h3 style="color: #0f172a; margin: 0 0 10px;"><i data-lucide="phone-call" style="color: #dc2626; margin-right: 8px;"></i> 24/7 Crisis Hotline</h3>
+                    <p style="color: #64748b; font-size: 0.9rem; margin-bottom: 15px;">Speak with a professional anytime. Completely confidential.</p>
+                    <a href="tel:18005550199" style="text-decoration: none;"><button class="submit-btn-premium" style="background: #dc2626; width: 100%; padding: 10px;">Call 1-800-WELL</button></a>
+                </div>
+            `;
+
+        } else if (aiScore >= 5) {
+            headerDiv.innerHTML = `
+                <div style="display: inline-flex; align-items: center; justify-content: center; width: 80px; height: 80px; border-radius: 50%; background: #fef3c7; color: #d97706; margin-bottom: 20px;">
+                    <i data-lucide="battery-medium" size="40"></i>
+                </div>
+                <h1 style="font-size: 2.5rem; color: #0f172a; margin-bottom: 10px;">AI Score: ${aiScore}/10</h1>
+                <p style="color: #64748b; font-size: 1.1rem; max-width: 500px; margin: 0 auto;">It sounds like a heavy day (${aiReason}). Let's get you back on track with a few specific tools.</p>
+            `;
+            resourcesDiv.innerHTML = `
+                <div class="glass-panel" style="padding: 25px; border-left: 4px solid #f59e0b;">
+                    <h3 style="color: #0f172a; margin: 0 0 10px;"><i data-lucide="compass" style="color: #f59e0b; margin-right: 8px;"></i> Your Action Plan</h3>
+                    <p style="color: #64748b; font-size: 0.9rem; margin-bottom: 15px;">We've put together a specific set of resources based on your check-in today.</p>
+                    <a href="/resources?score=${aiScore}" style="text-decoration: none;"><button class="submit-btn-premium" style="background: #f1f5f9; color: #0f172a; border: 1px solid #cbd5e1; box-shadow: none; width: 100%; padding: 10px;">View Recommended Tools</button></a>
+                </div>
+                <div class="glass-panel" style="padding: 25px; border-left: 4px solid #3b82f6;">
+                    <h3 style="color: #0f172a; margin: 0 0 10px;"><i data-lucide="users" style="color: #3b82f6; margin-right: 8px;"></i> Talk it Out</h3>
+                    <p style="color: #64748b; font-size: 0.9rem; margin-bottom: 15px;">Sometimes venting helps. See if anyone on the team has advice for your situation.</p>
+                    <a href="/community" style="text-decoration: none;"><button class="submit-btn-premium" style="width: 100%; padding: 10px;">Visit Community Wall</button></a>
+                </div>
+            `;
+        } else {
+            headerDiv.innerHTML = `
+                <div style="display: inline-flex; align-items: center; justify-content: center; width: 80px; height: 80px; border-radius: 50%; background: #dcfce7; color: #16a34a; margin-bottom: 20px;">
+                    <i data-lucide="check-circle" size="40"></i>
+                </div>
+                <h1 style="font-size: 2.5rem; color: #0f172a; margin-bottom: 10px;">AI Score: ${aiScore}/10</h1>
+                <p style="color: #64748b; font-size: 1.1rem; max-width: 500px; margin: 0 auto;">You are having a fantastic day! Keep up the great momentum.</p>
+            `;
+            resourcesDiv.innerHTML = `
+                <div class="glass-panel" style="padding: 25px; border-left: 4px solid #10b981; grid-column: span 2; text-align: center;">
+                    <h3 style="color: #0f172a; margin: 0 0 10px;">Ready to crush the rest of your day?</h3>
+                    <p style="color: #64748b; font-size: 0.9rem; margin-bottom: 15px;">Your data is securely logged. You can explore our general wellbeing library or head to the community board to share your win!</p>
+                    <div style="display: flex; justify-content: center; gap: 15px; margin-top: 20px;">
+                        <a href="/resources?score=${aiScore}" style="text-decoration: none;"><button class="submit-btn-premium" style="background: #10b981; padding: 10px 30px;">Browse Library</button></a>
+                        <a href="/community" style="text-decoration: none;"><button class="submit-btn-premium" style="background: white; color: #10b981; border: 1px solid #10b981; padding: 10px 30px;">Share with Team</button></a>
+                    </div>
+                </div>
+            `;
+        }
+        
+        lucide.createIcons(); // Re-run to catch the new icons we just injected
+    </script>
+</body>
+</html>

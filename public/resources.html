@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WellBeing+ | Targeted Resources</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root { --bg-main: #f8fafc; --bg-card: #ffffff; --text-main: #0f172a; --text-muted: #64748b; --border-color: #e2e8f0; }
+        [data-theme="dark"] { --bg-main: #0f172a; --bg-card: #1e293b; --text-main: #f8fafc; --text-muted: #94a3b8; --border-color: #334155; }
+        body { background: var(--bg-main) !important; color: var(--text-main) !important; transition: all 0.3s ease; }
+        [data-theme="dark"] .glass-panel, [data-theme="dark"] .sidebar-premium, [data-theme="dark"] .sidebar-card, [data-theme="dark"] .modal-content, [data-theme="dark"] .analysis-box { background: var(--bg-card) !important; border-color: var(--border-color) !important; }
+        [data-theme="dark"] h1, [data-theme="dark"] h2, [data-theme="dark"] h3, [data-theme="dark"] h4, [data-theme="dark"] .nav-link span, [data-theme="dark"] .brand span { color: var(--text-main) !important; }
+        [data-theme="dark"] p, [data-theme="dark"] label, [data-theme="dark"] .score-tab { color: var(--text-muted) !important; }
+        [data-theme="dark"] .nav-link:hover { background: #334155 !important; }
+        
+        .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15, 23, 42, 0.6); backdrop-filter: blur(8px); display: none; justify-content: center; align-items: center; z-index: 1000; opacity: 0; transition: opacity 0.3s ease; }
+        .modal-overlay.active { display: flex; opacity: 1; }
+        .modal-content { padding: 40px; border-radius: 24px; width: 90%; max-width: 500px; background: var(--bg-card); box-shadow: 0 25px 50px rgba(0,0,0,0.2); transform: translateY(20px); transition: transform 0.3s ease; position: relative; max-height: 90vh; overflow-y: auto;}
+        .modal-overlay.active .modal-content { transform: translateY(0); }
+        .close-btn { position: absolute; top: 20px; right: 20px; background: none; border: none; color: #94a3b8; cursor: pointer; transition: color 0.2s; }
+        .close-btn:hover { color: var(--text-main); }
+        
+        .breathing-circle { width: 150px; height: 150px; border-radius: 50%; background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple)); margin: 40px auto; display: flex; justify-content: center; align-items: center; color: white; font-weight: 800; font-size: 1.2rem; box-shadow: 0 10px 30px rgba(99, 102, 241, 0.3); transition: all 4s ease-in-out; }
+        .breathe-in { transform: scale(1.5); background: linear-gradient(135deg, #3b82f6, #8b5cf6); }
+        .breathe-hold { transform: scale(1.5); background: linear-gradient(135deg, #10b981, #34d399); }
+        .breathe-out { transform: scale(1); background: linear-gradient(135deg, #8b5cf6, #ec4899); }
+
+        .score-tabs { display: flex; gap: 10px; margin-bottom: 20px; background: var(--bg-card); padding: 10px; border-radius: 16px; border: 1px solid var(--border-color); overflow-x: auto;}
+        .score-tab { flex: 1; padding: 12px 20px; text-align: center; border-radius: 10px; cursor: pointer; font-weight: 700; font-size: 0.9rem; transition: all 0.3s; white-space: nowrap; border: 2px solid transparent;}
+        .tab-1-2.active { background: rgba(22, 163, 74, 0.1); color: #16a34a !important; border-color: #16a34a; }
+        .tab-3-4.active { background: rgba(37, 99, 235, 0.1); color: #3b82f6 !important; border-color: #3b82f6; }
+        .tab-5-6.active { background: rgba(217, 119, 6, 0.1); color: #d97706 !important; border-color: #d97706; }
+        .tab-7-8.active { background: rgba(234, 88, 12, 0.1); color: #ea580c !important; border-color: #ea580c; }
+        .tab-9-10.active { background: rgba(220, 38, 38, 0.1); color: #dc2626 !important; border-color: #dc2626; }
+
+        .analysis-box { padding: 20px; border-radius: 12px; margin-bottom: 25px; display: flex; gap: 15px; align-items: flex-start; animation: slideUp 0.3s ease-out; }
+        .analysis-box h4 { margin: 0 0 5px 0; font-size: 1.05rem; }
+        .analysis-box p { margin: 0; font-size: 0.95rem; line-height: 1.5; }
+        .analysis-icon { padding: 10px; border-radius: 10px; display: flex; align-items: center; justify-content: center; }
+    </style>
+</head>
+<body>
+    <div class="dashboard-wrapper">
+        <aside class="sidebar-premium">
+            <div class="brand"><div class="logo-icon"><i data-lucide="shield-check"></i></div><span>WellBeing+</span></div>
+            
+            <nav class="nav-menu">
+                <a href="/" class="nav-link"><i data-lucide="home"></i> <span>Home Portal</span></a>
+                <a href="/dashboard" class="nav-link"><i data-lucide="layout-grid"></i> <span>Dashboard</span></a>
+                <a href="/insights" class="nav-link"><i data-lucide="pie-chart"></i> <span>Team Insights</span></a>
+                <a href="/resources" class="nav-link active"><i data-lucide="book-open"></i> <span>Resources</span></a>
+                <a href="/community" class="nav-link"><i data-lucide="users"></i> <span>Community</span></a>
+                <a href="/gallery.html" class="nav-link"><i data-lucide="image"></i> <span>Gallery</span></a>
+                <a href="/converter.html" class="nav-link"><i data-lucide="dollar-sign"></i> <span>Stipend Calc</span></a>
+                <a href="/feedback" class="nav-link"><i data-lucide="message-square"></i> <span>Feedback</span></a>
+            </nav>
+
+            <div style="margin-top: auto;">
+                <button id="themeToggleBtn" style="background: none; border: 1px solid var(--border-color); color: var(--text-muted); width: 100%; padding: 10px; border-radius: 8px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: 15px; font-weight: 600; transition: all 0.2s;"></button>
+                <div class="sidebar-card"><p>Status: <span style="color: var(--accent-green);">Secure</span></p><div class="status-online">AI Prescriptive Logic</div></div>
+            </div>
+        </aside>
+
+        <main class="main-stage">
+            <header class="stage-header" style="margin-bottom: 20px;">
+                <div><h1 style="font-size: 2.2rem; font-weight: 800;">Targeted Support</h1><p style="font-size: 1.1rem;">Tools and analysis prescribed based on your current AI Stress Score.</p></div>
+                <div style="background: var(--bg-card); padding: 10px 20px; border-radius: 50px; border: 1px solid var(--border-color); display: flex; align-items: center; gap: 10px; font-weight: 600; color: #8b5cf6;"><i data-lucide="cpu"></i> AI Routed</div>
+            </header>
+
+            <div class="score-tabs" id="tabContainer">
+                <div class="score-tab tab-1-2" onclick="loadBucket('1-2')">Score 1-2 (Thriving)</div>
+                <div class="score-tab tab-3-4" onclick="loadBucket('3-4')">Score 3-4 (Stable)</div>
+                <div class="score-tab tab-5-6" onclick="loadBucket('5-6')">Score 5-6 (Stressed)</div>
+                <div class="score-tab tab-7-8" onclick="loadBucket('7-8')">Score 7-8 (Exhausted)</div>
+                <div class="score-tab tab-9-10" onclick="loadBucket('9-10')">Score 9-10 (Critical)</div>
+            </div>
+
+            <div id="reasonContainer"></div>
+            <div id="resourceGrid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 25px; animation: slideUp 0.4s ease-out; padding-bottom: 40px;"></div>
+        </main>
+    </div>
+
+    <div class="modal-overlay" id="meditationModal"><div class="modal-content" style="text-align: center;"><button class="close-btn" onclick="closeModal('meditationModal'); stopBreathing();"><i data-lucide="x"></i></button><h2 style="margin-top: 0;">Box Breathing</h2><p>Follow the circle to reset your nervous system.</p><div id="breathCircle" class="breathing-circle">Ready</div><button onclick="startBreathing()" id="breathBtn" class="submit-btn-premium" style="width: 100%; padding: 14px; border-radius: 12px; margin-top: 20px;">Begin Exercise</button></div></div>
+    <div class="modal-overlay" id="grievanceModal"><div class="modal-content"><button class="close-btn" onclick="closeModal('grievanceModal')"><i data-lucide="x"></i></button><div style="display: flex; gap: 15px; align-items: center; margin-bottom: 20px;"><div style="background: rgba(249, 115, 22, 0.1); color: #f97316; padding: 10px; border-radius: 10px;"><i data-lucide="shield-alert"></i></div><h2 style="margin: 0;">File a Grievance</h2></div><div style="background: var(--bg-main); padding: 20px; border-radius: 12px; border: 1px solid var(--border-color); line-height: 1.7;"><p>WellBeing+ takes workplace toxicity seriously. You can file a direct report to the Ethics Committee anonymously.</p><a href="/feedback" style="text-decoration: none;"><button class="submit-btn-premium" style="width: 100%; margin-top: 15px;">Proceed to Secure Form</button></a></div></div></div>
+    <div class="modal-overlay" id="pomodoroModal"><div class="modal-content"><button class="close-btn" onclick="closeModal('pomodoroModal')"><i data-lucide="x"></i></button><div style="display: flex; gap: 15px; align-items: center; margin-bottom: 20px;"><div style="background: rgba(59, 130, 246, 0.1); color: #3b82f6; padding: 10px; border-radius: 10px;"><i data-lucide="clock"></i></div><h2 style="margin: 0;">Workload Management</h2></div><div style="background: var(--bg-main); padding: 20px; border-radius: 12px; border: 1px solid var(--border-color); line-height: 1.7;"><h4>The Pomodoro Technique</h4><p>Break it down: Work intensely for 25 minutes, then force yourself to step away from the desk for 5 minutes. Repeat.</p><h4>Pushing Back</h4><p>It is acceptable to tell your manager: <i>"I can take on this new task, but it means [Old Task] will be delayed."</i></p></div></div></div>
+    <div class="modal-overlay" id="policyModal"><div class="modal-content"><button class="close-btn" onclick="closeModal('policyModal')"><i data-lucide="x"></i></button><div style="display: flex; gap: 15px; align-items: center; margin-bottom: 20px;"><div style="background: rgba(100, 116, 139, 0.1); color: #64748b; padding: 10px; border-radius: 10px;"><i data-lucide="file-text"></i></div><h2 style="margin: 0;">Mental Health PTO</h2></div><div style="background: var(--bg-main); padding: 20px; border-radius: 12px; border: 1px solid var(--border-color); line-height: 1.7;"><p>Employees are entitled to 4 dedicated "Mental Health Days" per calendar year. No advanced approval or medical note is required.</p></div></div></div>
+    <div class="modal-overlay" id="audioModal"><div class="modal-content"><button class="close-btn" onclick="closeModal('audioModal')"><i data-lucide="x"></i></button><div style="display: flex; gap: 15px; align-items: center; margin-bottom: 20px;"><div style="background: rgba(59, 130, 246, 0.1); color: #3b82f6; padding: 10px; border-radius: 10px;"><i data-lucide="headphones"></i></div><h2 style="margin: 0;">Deep Focus Audio</h2></div><div style="background: var(--bg-main); padding: 20px; border-radius: 12px; border: 1px solid var(--border-color); text-align: center;"><p style="margin-bottom: 20px;">Curated binaural beats to block out distractions and enhance concentration.</p><div style="background: var(--border-color); height: 10px; border-radius: 5px; margin-bottom: 20px; overflow: hidden;"><div style="background: #3b82f6; width: 45%; height: 100%;"></div></div><div style="display: flex; justify-content: center; gap: 20px; color: #3b82f6;"><i data-lucide="skip-back" size="24"></i><i data-lucide="play-circle" size="32"></i><i data-lucide="skip-forward" size="24"></i></div></div></div></div>
+    <div class="modal-overlay" id="eapModal"><div class="modal-content"><button class="close-btn" onclick="closeModal('eapModal')"><i data-lucide="x"></i></button><div style="display: flex; gap: 15px; align-items: center; margin-bottom: 20px;"><div style="background: rgba(168, 85, 247, 0.1); color: #a855f7; padding: 10px; border-radius: 10px;"><i data-lucide="heart-handshake"></i></div><h2 style="margin: 0;">Employee Assistance Program</h2></div><div style="background: var(--bg-main); padding: 20px; border-radius: 12px; border: 1px solid var(--border-color); line-height: 1.7;"><p>Our EAP provides you with up to 6 free, fully confidential counseling sessions with a licensed therapist per year.</p><button class="submit-btn-premium" style="width: 100%; margin-top: 15px;">Book a Session</button></div></div></div>
+
+    <script>
+        lucide.createIcons();
+        const themeBtn = document.getElementById('themeToggleBtn');
+        function updateThemeUI(theme) { themeBtn.innerHTML = theme === 'dark' ? `<i data-lucide="sun"></i> <span>Light Mode</span>` : `<i data-lucide="moon"></i> <span>Dark Mode</span>`; lucide.createIcons(); }
+        const currentTheme = localStorage.getItem('theme') || 'light';
+        if (currentTheme === 'dark') { document.documentElement.setAttribute('data-theme', 'dark'); }
+        updateThemeUI(currentTheme);
+        themeBtn.addEventListener('click', () => { let targetTheme = document.documentElement.getAttribute('data-theme') !== 'dark' ? 'dark' : 'light'; document.documentElement.setAttribute('data-theme', targetTheme); localStorage.setItem('theme', targetTheme); updateThemeUI(targetTheme); });
+
+        function openModal(id) { document.getElementById(id).classList.add('active'); }
+        function closeModal(id) { document.getElementById(id).classList.remove('active'); }
+
+        function loadBucket(bucketName) {
+            document.querySelectorAll('.score-tab').forEach(tab => tab.classList.remove('active'));
+            document.querySelector(`.tab-${bucketName}`).classList.add('active');
+            const grid = document.getElementById('resourceGrid'); const reasonBox = document.getElementById('reasonContainer');
+            
+            if (bucketName === '1-2') {
+                reasonBox.innerHTML = `<div class="analysis-box" style="background: rgba(22, 163, 74, 0.1); border: 1px solid #16a34a;"><div class="analysis-icon" style="background: #16a34a; color: white;"><i data-lucide="trending-up" size="24"></i></div><div><h4 style="color: #16a34a;">Analysis: Why you might be thriving</h4><p style="color: var(--text-muted);">Scores in this range usually indicate a healthy work-life balance, clear project goals, or recent professional wins. Your engagement is high, and burnout risk is incredibly low.</p></div></div>`;
+                grid.innerHTML = `
+                    <div class="glass-panel" style="padding: 30px; border-left: 4px solid #16a34a;"><h3 style="margin: 0 0 10px; display: flex; align-items: center; gap: 8px;"><i data-lucide="users" style="color: #16a34a;"></i> Team Community</h3><p style="margin-bottom: 20px;">Head over to the community board to share a win, post a tip, or help a teammate who might be stuck.</p><a href="/community"><button class="submit-btn-premium" style="width: 100%;">Visit Community</button></a></div>
+                    <div class="glass-panel" style="padding: 30px; border-left: 4px solid #3b82f6;"><h3 style="margin: 0 0 10px; display: flex; align-items: center; gap: 8px;"><i data-lucide="headphones" style="color: #3b82f6;"></i> Focus Audio</h3><p style="margin-bottom: 20px;">Keep the momentum going. Block out the office noise with our deep-focus ambient playlist.</p><button onclick="openModal('audioModal')" class="submit-btn-premium" style="width: 100%;">Launch Audio</button></div>
+                    <div class="glass-panel" style="padding: 30px; border-left: 4px solid #a855f7;"><h3 style="margin: 0 0 10px; display: flex; align-items: center; gap: 8px;"><i data-lucide="award" style="color: #a855f7;"></i> Career Growth</h3><p style="margin-bottom: 20px;">You are in a great headspace. Now is a perfect time to explore internal courses or set new quarterly goals.</p><button class="submit-btn-premium" style="width: 100%;">View Learning Portal</button></div>
+                `;
+            } else if (bucketName === '3-4') {
+                reasonBox.innerHTML = `<div class="analysis-box" style="background: rgba(59, 130, 246, 0.1); border: 1px solid #3b82f6;"><div class="analysis-icon" style="background: #3b82f6; color: white;"><i data-lucide="bar-chart-2" size="24"></i></div><div><h4 style="color: #3b82f6;">Analysis: Standard Daily Friction</h4><p style="color: var(--text-muted);">You are experiencing normal day-to-day work friction. This score often reflects minor project blockers, routine task fatigue, or a slight dip in afternoon energy.</p></div></div>`;
+                grid.innerHTML = `
+                    <div class="glass-panel" style="padding: 30px; border-left: 4px solid #2563eb;"><h3 style="margin: 0 0 10px; display: flex; align-items: center; gap: 8px;"><i data-lucide="clock" style="color: #2563eb;"></i> Time Management</h3><p style="margin-bottom: 20px;">Feeling a bit bogged down? Use the Pomodoro technique to break tasks into manageable sprints.</p><button onclick="openModal('pomodoroModal')" class="submit-btn-premium" style="width: 100%;">View Strategies</button></div>
+                    <div class="glass-panel" style="padding: 30px; border-left: 4px solid #10b981;"><h3 style="margin: 0 0 10px; display: flex; align-items: center; gap: 8px;"><i data-lucide="monitor" style="color: #10b981;"></i> Desk Ergonomics</h3><p style="margin-bottom: 20px;">Prevent physical fatigue by quickly reviewing and adjusting your workstation posture.</p><a href="/article.html"><button class="submit-btn-premium" style="width: 100%;">Read Guide</button></a></div>
+                    <div class="glass-panel" style="padding: 30px; border-left: 4px solid #f59e0b;"><h3 style="margin: 0 0 10px; display: flex; align-items: center; gap: 8px;"><i data-lucide="coffee" style="color: #f59e0b;"></i> Micro-Breaks</h3><p style="margin-bottom: 20px;">A 5-minute walk away from screens can boost your concentration by 20% for the next hour.</p><button class="submit-btn-premium" style="width: 100%;">Start 5-Min Timer</button></div>
+                `;
+            } else if (bucketName === '5-6') {
+                reasonBox.innerHTML = `<div class="analysis-box" style="background: rgba(217, 119, 6, 0.1); border: 1px solid #d97706;"><div class="analysis-icon" style="background: #d97706; color: white;"><i data-lucide="battery-medium" size="24"></i></div><div><h4 style="color: #d97706;">Analysis: Approaching Overload</h4><p style="color: var(--text-muted);">A score of 5-6 indicates growing stress. This is frequently caused by approaching deadlines, constant context-switching, or unclear expectations from leadership.</p></div></div>`;
+                grid.innerHTML = `
+                    <div class="glass-panel" style="padding: 30px; border-left: 4px solid #d97706;"><h3 style="margin: 0 0 10px; display: flex; align-items: center; gap: 8px;"><i data-lucide="headphones" style="color: #d97706;"></i> Guided Meditation</h3><p style="margin-bottom: 20px;">You are carrying stress. Take 3 minutes to do a visual breathing exercise to lower your cortisol levels.</p><button onclick="openModal('meditationModal')" class="submit-btn-premium" style="width: 100%;">Start Exercise</button></div>
+                    <div class="glass-panel" style="padding: 30px; border-left: 4px solid #2563eb;"><h3 style="margin: 0 0 10px; display: flex; align-items: center; gap: 8px;"><i data-lucide="clock" style="color: #2563eb;"></i> Push Back Confidently</h3><p style="margin-bottom: 20px;">Learn how to professionally say "no" or renegotiate unrealistic deadlines to protect your energy.</p><button onclick="openModal('pomodoroModal')" class="submit-btn-premium" style="width: 100%;">View Strategies</button></div>
+                    <div class="glass-panel" style="padding: 30px; border-left: 4px solid #a855f7;"><h3 style="margin: 0 0 10px; display: flex; align-items: center; gap: 8px;"><i data-lucide="message-circle" style="color: #a855f7;"></i> 1-on-1 Prep Guide</h3><p style="margin-bottom: 20px;">Need clarity? Use our template to structure an effective unblocking meeting with your manager.</p><button class="submit-btn-premium" style="width: 100%;">View Template</button></div>
+                `;
+            } else if (bucketName === '7-8') {
+                reasonBox.innerHTML = `<div class="analysis-box" style="background: rgba(234, 88, 12, 0.1); border: 1px solid #ea580c;"><div class="analysis-icon" style="background: #ea580c; color: white;"><i data-lucide="alert-triangle" size="24"></i></div><div><h4 style="color: #ea580c;">Analysis: High Burnout Risk</h4><p style="color: var(--text-muted);">Scores in this zone are serious. They generally stem from chronic overtime, toxic team dynamics, severe lack of sleep, or a lack of support/resources to do your job.</p></div></div>`;
+                grid.innerHTML = `
+                    <div class="glass-panel" style="padding: 30px; border-left: 4px solid #ea580c;"><h3 style="margin: 0 0 10px; display: flex; align-items: center; gap: 8px;"><i data-lucide="file-text" style="color: #ea580c;"></i> Take a Mental Health Day</h3><p style="margin-bottom: 20px;">You are exhausted. Review your right to take immediate, no-questions-asked PTO to recover.</p><button onclick="openModal('policyModal')" class="submit-btn-premium" style="width: 100%;">View Leave Policy</button></div>
+                    <div class="glass-panel" style="padding: 30px; border-left: 4px solid #a855f7;"><h3 style="margin: 0 0 10px; display: flex; align-items: center; gap: 8px;"><i data-lucide="heart-handshake" style="color: #a855f7;"></i> Talk to a Therapist</h3><p style="margin-bottom: 20px;">Access our Employee Assistance Program (EAP) for free, completely confidential counseling.</p><button onclick="openModal('eapModal')" class="submit-btn-premium" style="width: 100%;">Learn More</button></div>
+                    <div class="glass-panel" style="padding: 30px; border-left: 4px solid #f97316;"><h3 style="margin: 0 0 10px; display: flex; align-items: center; gap: 8px;"><i data-lucide="shield-alert" style="color: #f97316;"></i> HR Grievance Portal</h3><p style="margin-bottom: 20px;">If your stress is caused by toxic management or colleagues, you can report it securely here.</p><button onclick="openModal('grievanceModal')" class="submit-btn-premium" style="width: 100%;">File a Report</button></div>
+                    <div class="glass-panel" style="padding: 30px; border-left: 4px solid #d97706;"><h3 style="margin: 0 0 10px; display: flex; align-items: center; gap: 8px;"><i data-lucide="activity" style="color: #d97706;"></i> Emergency Reset</h3><p style="margin-bottom: 20px;">Step away from your work immediately and launch the guided visual breathing exercise.</p><button onclick="openModal('meditationModal')" class="submit-btn-premium" style="width: 100%;">Start Exercise</button></div>
+                `;
+            } else if (bucketName === '9-10') {
+                reasonBox.innerHTML = `<div class="analysis-box" style="background: rgba(220, 38, 38, 0.1); border: 1px solid #dc2626;"><div class="analysis-icon" style="background: #dc2626; color: white;"><i data-lucide="siren" size="24"></i></div><div><h4 style="color: #dc2626;">Analysis: Critical State</h4><p style="color: var(--text-muted);">This score indicates complete mental/physical exhaustion, severe panic, or instances of abuse/harassment. Please stop working immediately and seek help.</p></div></div>`;
+                grid.innerHTML = `
+                    <div class="glass-panel" style="padding: 30px; border-left: 4px solid #dc2626;"><h3 style="margin: 0 0 10px; display: flex; align-items: center; gap: 8px;"><i data-lucide="phone-call" style="color: #dc2626;"></i> 24/7 Crisis Hotline</h3><p style="margin-bottom: 20px;">Speak with a licensed crisis professional right now. This is completely free and confidential.</p><a href="tel:18005550199" style="text-decoration: none;"><button class="submit-btn-premium" style="width: 100%;">Call 1-800-WELL</button></a></div>
+                    <div class="glass-panel" style="padding: 30px; border-left: 4px solid #ea580c;"><h3 style="margin: 0 0 10px; display: flex; align-items: center; gap: 8px;"><i data-lucide="shield-alert" style="color: #ea580c;"></i> Emergency HR Report</h3><p style="margin-bottom: 20px;">If you are in danger, being harassed, or experiencing extreme toxicity, file an immediate priority report.</p><button onclick="openModal('grievanceModal')" class="submit-btn-premium" style="width: 100%;">File Emergency Report</button></div>
+                    <div class="glass-panel" style="padding: 30px; border-left: 4px solid #a855f7;"><h3 style="margin: 0 0 10px; display: flex; align-items: center; gap: 8px;"><i data-lucide="stethoscope" style="color: #a855f7;"></i> Medical Leave Forms</h3><p style="margin-bottom: 20px;">Access the necessary paperwork to request immediate extended leave for medical or mental health reasons.</p><button class="submit-btn-premium" style="width: 100%;">Download Forms</button></div>
+                `;
+            }
+            lucide.createIcons();
+        }
+
+        const urlParams = new URLSearchParams(window.location.search);
+        const urlScore = parseInt(urlParams.get('score'));
+        if (urlScore >= 9) loadBucket('9-10'); else if (urlScore >= 7) loadBucket('7-8'); else if (urlScore >= 5) loadBucket('5-6'); else if (urlScore >= 3) loadBucket('3-4'); else if (urlScore >= 1) loadBucket('1-2'); else loadBucket('5-6'); 
+
+        let breathInterval;
+        function startBreathing() {
+            const circle = document.getElementById('breathCircle'); const btn = document.getElementById('breathBtn'); btn.style.display = 'none';
+            function breathCycle() { circle.innerText = "Inhale"; circle.className = "breathing-circle breathe-in"; setTimeout(() => { circle.innerText = "Hold"; circle.className = "breathing-circle breathe-hold"; }, 4000); setTimeout(() => { circle.innerText = "Exhale"; circle.className = "breathing-circle breathe-out"; }, 8000); }
+            breathCycle(); breathInterval = setInterval(breathCycle, 12000); 
+        }
+        function stopBreathing() { clearInterval(breathInterval); const circle = document.getElementById('breathCircle'); const btn = document.getElementById('breathBtn'); circle.innerText = "Ready"; circle.className = "breathing-circle"; btn.style.display = 'block'; }
+    </script>
+</body>
+</html>

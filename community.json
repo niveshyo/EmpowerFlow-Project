@@ -1,0 +1,44 @@
+[
+  {
+    "id": "post_001",
+    "author": "nivesh",
+    "date": "4/29/2026",
+    "content": "Just tried the 'Deep Focus Audio' from the new Action Gallery. Highly recommend it if you are trying to blast through your ticket queue today!",
+    "likes": 14
+  },
+  {
+    "id": "post_002",
+    "author": "rahul",
+    "date": "4/28/2026",
+    "content": "Does anyone have good recommendations for an ergonomic desk chair under ₹15,000? My back is killing me this week.",
+    "likes": 5
+  },
+  {
+    "id": "post_003",
+    "author": "piyush",
+    "date": "4/27/2026",
+    "content": "Huge shoutout to the frontend team for getting the new dashboard deployed without any downtime. You guys rock! 🚀",
+    "likes": 22
+  },
+  {
+    "id": "post_004",
+    "author": "sneha",
+    "date": "4/25/2026",
+    "content": "Reminder: We have the optional Office Yoga session in Conference Room B at 4:00 PM today. Great way to stretch out before the weekend.",
+    "likes": 8
+  },
+  {
+    "id": "post_005",
+    "author": "aryan",
+    "date": "4/23/2026",
+    "content": "I've started using the Pomodoro technique for my coding blocks (25 mins on, 5 mins off). It actually really helps with screen fatigue.",
+    "likes": 11
+  },
+  {
+    "id": "post_006",
+    "author": "Anonymous",
+    "date": "4/20/2026",
+    "content": "It's been a really stressful sprint. Just a reminder to everyone to take your breaks and log off when your hours are done. The work will be there tomorrow.",
+    "likes": 35
+  }
+]

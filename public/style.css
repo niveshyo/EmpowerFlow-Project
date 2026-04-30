@@ -1,0 +1,296 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+    /* Light Theme Variables */
+    --bg-main: #f4f7f6; /* Soft off-white for the background */
+    --sidebar-bg: #ffffff; /* Pure white */
+    --panel-bg: #ffffff; /* Pure white for cards */
+    --accent-blue: #2563eb; /* Royal Corporate Blue */
+    --accent-purple: #7c3aed; /* Vibrant Purple */
+    --accent-green: #059669; /* Success Green */
+    --text-main: #0f172a; /* Very dark slate for high readability */
+    --text-dim: #64748b; /* Muted slate for subtitles */
+    --border-color: #e2e8f0; /* Light grey borders */
+}
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+
+body { background-color: var(--bg-main); color: var(--text-main); overflow: hidden; }
+
+.dashboard-wrapper { display: flex; height: 100vh; }
+
+/* =========================================
+   1. SIDEBAR (Pure White)
+   ========================================= */
+.sidebar-premium {
+    width: 280px; background: var(--sidebar-bg);
+    padding: 30px 20px; display: flex; flex-direction: column;
+    border-right: 1px solid var(--border-color);
+    box-shadow: 2px 0 10px rgba(0,0,0,0.02);
+    z-index: 10;
+}
+
+.brand { display: flex; align-items: center; gap: 12px; margin-bottom: 50px; }
+.logo-icon { background: var(--accent-blue); color: white; padding: 8px; border-radius: 10px; }
+.brand span { font-size: 1.4rem; font-weight: 800; letter-spacing: -0.5px; color: var(--text-main); }
+
+.nav-menu { flex: 1; display: flex; flex-direction: column; gap: 8px; }
+.nav-link { 
+    display: flex; align-items: center; gap: 12px; padding: 12px 16px;
+    color: var(--text-dim); text-decoration: none; border-radius: 12px; transition: 0.3s;
+    font-weight: 500;
+}
+.nav-link:hover, .nav-link.active { background: #eff6ff; color: var(--accent-blue); }
+.nav-link.active i { color: var(--accent-blue); }
+
+.nav-item-sep { height: 1px; background: var(--border-color); margin: 15px 10px; }
+
+.sidebar-card {
+    margin-top: auto; background: #f8fafc;
+    padding: 15px; border-radius: 12px; border: 1px solid var(--border-color);
+}
+.sidebar-card p { font-size: 0.75rem; margin-bottom: 5px; color: var(--text-dim); font-weight: 600;}
+.status-online { font-size: 0.7rem; font-weight: 700; color: var(--text-dim); }
+
+/* =========================================
+   2. MAIN STAGE & HEADER
+   ========================================= */
+.main-stage { flex: 1; padding: 40px; overflow-y: auto; background: var(--bg-main); }
+.stage-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 40px; }
+.stage-header h1 { color: var(--text-main); font-weight: 800; letter-spacing: -0.5px;}
+.stage-header p { color: var(--text-dim); }
+
+.admin-pill { 
+    background: #ffffff; padding: 6px 16px; border-radius: 50px; 
+    display: flex; align-items: center; gap: 10px; 
+    border: 1px solid var(--border-color);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.02);
+    font-weight: 600; color: var(--text-main);
+}
+.admin-pill img { width: 28px; height: 28px; border-radius: 50%; }
+
+/* =========================================
+   3. STAT CARDS (White with Color Tints)
+   ========================================= */
+.stat-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-bottom: 40px; }
+.glass-stat { 
+    background: var(--panel-bg); padding: 30px; border-radius: 20px; 
+    display: flex; align-items: center; gap: 20px; 
+    border: 1px solid var(--border-color); 
+    box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+    transition: transform 0.3s ease;
+}
+.glass-stat:hover { transform: translateY(-3px); box-shadow: 0 8px 25px rgba(0,0,0,0.06); }
+
+.stat-info h2 { font-size: 2.2rem; color: var(--text-main); font-weight: 800;}
+.stat-info p { font-size: 0.9rem; color: var(--text-dim); font-weight: 500;}
+
+/* Soft gradient backgrounds for the icons */
+.green-grade i { color: var(--accent-green); background: #d1fae5; padding: 12px; border-radius: 12px; }
+.blue-grade i { color: var(--accent-blue); background: #dbeafe; padding: 12px; border-radius: 12px; }
+.purple-grade i { color: var(--accent-purple); background: #ede9fe; padding: 12px; border-radius: 12px; }
+
+/* =========================================
+   4. DATA TABLE & SEARCH
+   ========================================= */
+.glass-panel { 
+    background: var(--panel-bg); border-radius: 24px; padding: 30px; 
+    border: 1px solid var(--border-color);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+}
+.table-controls { display: flex; justify-content: space-between; margin-bottom: 25px; align-items: center;}
+.table-controls h3 { color: var(--text-main); }
+
+.search-wrapper { 
+    background: #f8fafc; padding: 10px 18px; border-radius: 12px; 
+    display: flex; align-items: center; gap: 10px; 
+    border: 1px solid var(--border-color); transition: 0.3s;
+}
+.search-wrapper:focus-within { border-color: var(--accent-blue); box-shadow: 0 0 0 3px rgba(37,99,235,0.1); }
+.search-wrapper i { color: var(--text-dim); }
+.search-wrapper input { background: none; border: none; color: var(--text-main); outline: none; width: 200px; font-weight: 500;}
+
+.pro-table { width: 100%; border-collapse: collapse; text-align: left; }
+.pro-table th { padding: 15px; color: var(--text-dim); border-bottom: 2px solid #f1f5f9; font-weight: 600; text-transform: uppercase; font-size: 0.8rem; letter-spacing: 0.5px;}
+.pro-table td { padding: 20px 15px; border-bottom: 1px solid #f1f5f9; color: var(--text-main); font-weight: 500;}
+
+.user-cell { display: flex; align-items: center; gap: 12px; }
+.user-init { 
+    width: 35px; height: 35px; background: #e2e8f0; color: var(--text-main);
+    border-radius: 10px; display: flex; align-items: center; justify-content: center; font-weight: bold; 
+}
+.time-cell { color: var(--text-dim); }
+
+.badge { padding: 6px 14px; border-radius: 8px; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; }
+.amazing { background: #d1fae5; color: #059669; }
+.good { background: #dbeafe; color: #2563eb; }
+.neutral { background: #f1f5f9; color: #475569; }
+.tired { background: #fef3c7; color: #d97706; }
+.stressed { background: #fee2e2; color: #dc2626; }
+
+.view-btn { 
+    background: #f1f5f9; border: 1px solid var(--border-color); color: var(--text-main); 
+    padding: 6px 12px; border-radius: 6px; cursor: pointer; transition: 0.2s; font-weight: 600;
+}
+.view-btn:hover { background: #e2e8f0; }
+
+/* =========================================
+   5. HOME PAGE FORM (Entry Box)
+   ========================================= */
+.centered-flex { display: flex; justify-content: center; align-items: center; }
+
+.entry-box-premium {
+    width: 100%; max-width: 480px; padding: 50px; text-align: center;
+    animation: slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.pulse-icon {
+    width: 60px; height: 60px; background: #dbeafe; color: var(--accent-blue);
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 20px;
+}
+
+.form-header h1 { font-size: 1.8rem; margin-bottom: 8px; font-weight: 800; color: var(--text-main); letter-spacing: -0.5px;}
+.form-header p { font-size: 0.85rem; color: var(--text-dim); margin-bottom: 35px; font-weight: 500;}
+
+.input-field-wrapper { text-align: left; margin-bottom: 25px; }
+.input-field-wrapper label { 
+    display: flex; align-items: center; gap: 8px; 
+    font-size: 0.8rem; font-weight: 700; color: var(--text-dim); 
+    margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.5px;
+}
+
+.input-field-wrapper input, .input-field-wrapper select {
+    width: 100%; padding: 14px; border-radius: 12px;
+    background: #f8fafc; border: 1px solid var(--border-color);
+    color: var(--text-main); outline: none; transition: 0.3s; font-size: 0.95rem; font-weight: 500;
+}
+
+.input-field-wrapper input:focus, .input-field-wrapper select:focus {
+    border-color: var(--accent-blue); background: #ffffff;
+    box-shadow: 0 0 0 3px rgba(37,99,235,0.1);
+}
+
+.submit-btn-premium {
+    width: 100%; padding: 16px; border-radius: 14px; border: none;
+    background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+    color: white; font-weight: 700; font-size: 1rem; cursor: pointer;
+    display: flex; justify-content: center; align-items: center; gap: 10px;
+    transition: 0.3s; margin-top: 10px; box-shadow: 0 4px 15px rgba(37,99,235,0.2);
+}
+
+.submit-btn-premium:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(37,99,235,0.3); }
+
+.form-footer { margin-top: 35px; border-top: 1px solid #f1f5f9; padding-top: 20px; }
+.form-footer p { font-size: 0.8rem; font-style: italic; color: var(--text-dim); font-weight: 500;}
+/* =========================================
+   6. SPLIT LAYOUT & SHOWCASE (Home Page)
+   ========================================= */
+.split-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    width: 100%;
+    max-width: 1200px;
+    align-items: center;
+}
+
+/* Let the form fill its half of the screen naturally */
+.split-layout .entry-box-premium {
+    max-width: 100%; 
+    margin: 0;
+}
+
+.wellbeing-showcase {
+    background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+    border-radius: 24px;
+    padding: 50px;
+    color: white;
+    box-shadow: 0 20px 40px rgba(37,99,235,0.15);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 500px;
+    animation: slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.wellbeing-showcase h2 {
+    font-size: 2.2rem;
+    font-weight: 800;
+    margin-top: 15px;
+    margin-bottom: 40px;
+    line-height: 1.2;
+    letter-spacing: -0.5px;
+}
+
+/* Frosted glass effect for the tip cards */
+.info-card-premium {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 20px;
+    border-radius: 16px;
+    margin-bottom: 20px;
+    display: flex;
+    gap: 15px;
+    align-items: flex-start;
+    transition: transform 0.3s;
+}
+
+.info-card-premium:hover {
+    transform: translateX(5px);
+    background: rgba(255, 255, 255, 0.15);
+}
+
+.info-card-premium i { color: #ffffff; padding-top: 2px;}
+.info-card-premium h4 { margin-bottom: 5px; font-weight: 700; font-size: 1.05rem; }
+.info-card-premium p { font-size: 0.85rem; opacity: 0.9; line-height: 1.5; }
+/* =========================================
+   7. PREMIUM UI POLISH OVERRIDES
+   ========================================= */
+
+/* 1. EQUAL HEIGHTS: Stretch the grid so both cards match perfectly */
+.split-layout {
+    align-items: stretch !important; 
+}
+
+/* Make sure the form card fills the stretched space and has a softer shadow */
+.entry-box-premium {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.05) !important;
+    border: 1px solid rgba(0,0,0,0.03);
+}
+
+/* 2. INPUT CONTRAST: Darker grey backgrounds that turn white & glow blue when clicked */
+.premium-form input[type="text"],
+.premium-form textarea {
+    background: #f1f5f9 !important; 
+    border: 1px solid #e2e8f0 !important;
+    transition: all 0.3s ease;
+}
+
+.premium-form input[type="text"]:focus,
+.premium-form textarea:focus {
+    background: #ffffff !important;
+    border-color: var(--accent-blue) !important;
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1) !important; 
+}
+
+/* 3. BUTTON MATCH: Use the exact same gradient as the right panel */
+.submit-btn-premium {
+    background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple)) !important;
+    box-shadow: 0 10px 25px rgba(37, 99, 235, 0.25) !important;
+    border: none !important;
+}
+
+.submit-btn-premium:hover {
+    transform: translateY(-3px) !important;
+    box-shadow: 0 15px 35px rgba(37, 99, 235, 0.35) !important;
+}

@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WellBeing+ | Actionable Wellness Gallery</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <style>
+        :root {
+            --bg-main: #f8fafc;
+            --bg-card: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --border-color: #e2e8f0;
+        }
+        [data-theme="dark"] {
+            --bg-main: #0f172a;
+            --bg-card: #1e293b;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border-color: #334155;
+        }
+
+        body { background: var(--bg-main) !important; color: var(--text-main) !important; transition: all 0.3s ease; margin: 0; padding: 0; }
+        
+        [data-theme="dark"] .glass-panel, 
+        [data-theme="dark"] .sidebar-premium, 
+        [data-theme="dark"] .sidebar-card,
+        [data-theme="dark"] .modal-content { background: var(--bg-card) !important; border-color: var(--border-color) !important; }
+        [data-theme="dark"] h1, [data-theme="dark"] h2, [data-theme="dark"] h3, [data-theme="dark"] h4,
+        [data-theme="dark"] .nav-link span, [data-theme="dark"] .brand span { color: var(--text-main) !important; }
+        [data-theme="dark"] p, [data-theme="dark"] label { color: var(--text-muted) !important; }
+        [data-theme="dark"] .nav-link:hover { background: #334155 !important; }
+
+        /* Sidebar Layout Fixes */
+        .dashboard-wrapper { display: flex; min-height: 100vh; }
+        .sidebar-premium { width: 260px; background: var(--bg-card); border-right: 1px solid var(--border-color); display: flex; flex-direction: column; padding: 20px; box-sizing: border-box; flex-shrink: 0; }
+        .main-stage { flex: 1; padding: 40px; overflow-y: auto; box-sizing: border-box; }
+
+        /* Gallery Specific Styles */
+        .filter-container { display: flex; gap: 10px; margin-bottom: 30px; flex-wrap: wrap; }
+        .filter-btn {
+            background: var(--bg-card); border: 1px solid var(--border-color); color: var(--text-muted);
+            padding: 10px 20px; border-radius: 50px; font-weight: 600; font-size: 0.9rem;
+            cursor: pointer; transition: all 0.3s ease;
+        }
+        .filter-btn:hover { border-color: #3b82f6; color: #3b82f6; }
+        .filter-btn.active { background: #3b82f6; color: white; border-color: #3b82f6; }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+            align-items: stretch;
+        }
+
+        .gallery-item {
+            position: relative; border-radius: 16px; overflow: hidden; height: 100%;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05); transition: transform 0.3s ease, opacity 0.4s ease, border-color 0.3s ease;
+            background: var(--bg-card); display: flex; flex-direction: column;
+            border: 1px solid var(--border-color); cursor: pointer;
+        }
+        .gallery-item:hover { transform: translateY(-5px); box-shadow: 0 15px 30px rgba(0,0,0,0.15); border-color: #3b82f6; }
+        .gallery-item.hide { display: none; }
+        
+        .gallery-img-wrapper { overflow: hidden; position: relative; }
+        .gallery-img-wrapper img {
+            width: 100%; height: 200px; object-fit: cover; display: block; transition: transform 0.4s ease;
+        }
+        .gallery-item:hover .gallery-img-wrapper img { transform: scale(1.08); }
+
+        .action-overlay {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(15, 23, 42, 0.5); display: flex; align-items: center; justify-content: center;
+            opacity: 0; transition: opacity 0.3s ease; backdrop-filter: blur(3px);
+        }
+        .gallery-item:hover .action-overlay { opacity: 1; }
+        
+        .launch-btn {
+            background: #3b82f6; color: white; border: none; padding: 12px 24px;
+            border-radius: 50px; font-weight: bold; display: flex; align-items: center; gap: 8px;
+            transform: translateY(20px); transition: transform 0.3s ease, background 0.2s ease;
+            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.4);
+        }
+        .launch-btn:hover { background: #2563eb; }
+        .gallery-item:hover .launch-btn { transform: translateY(0); }
+
+        .gallery-caption { padding: 20px; display: flex; flex-direction: column; flex-grow: 1; }
+        .gallery-caption h4 { margin: 0 0 8px 0; font-size: 1.1rem; color: var(--text-main); display: flex; align-items: center; gap: 8px; }
+        .gallery-caption p { margin: 0; font-size: 0.85rem; color: var(--text-muted); line-height: 1.5; }
+
+        /* Modal Overlay Styles */
+        .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15, 23, 42, 0.7); backdrop-filter: blur(8px); display: none; justify-content: center; align-items: center; z-index: 1000; opacity: 0; transition: opacity 0.3s ease; }
+        .modal-overlay.active { display: flex; opacity: 1; }
+        .modal-content { padding: 40px; border-radius: 24px; width: 90%; max-width: 500px; background: var(--bg-card); border: 1px solid var(--border-color); box-shadow: 0 25px 50px rgba(0,0,0,0.4); transform: translateY(20px); transition: transform 0.3s ease; position: relative; }
+        .modal-overlay.active .modal-content { transform: translateY(0); }
+        .close-btn { position: absolute; top: 20px; right: 20px; background: none; border: none; color: #94a3b8; cursor: pointer; transition: color 0.2s; }
+        .close-btn:hover { color: var(--text-main); }
+        
+        /* Breathing Animation specific */
+        .breathing-circle { width: 150px; height: 150px; border-radius: 50%; background: linear-gradient(135deg, #3b82f6, #a855f7); margin: 40px auto; display: flex; justify-content: center; align-items: center; color: white; font-weight: 800; font-size: 1.2rem; box-shadow: 0 10px 30px rgba(99, 102, 241, 0.3); transition: all 4s ease-in-out; }
+        .breathe-in { transform: scale(1.5); background: linear-gradient(135deg, #3b82f6, #8b5cf6); }
+        .breathe-hold { transform: scale(1.5); background: linear-gradient(135deg, #10b981, #34d399); }
+        .breathe-out { transform: scale(1); background: linear-gradient(135deg, #8b5cf6, #ec4899); }
+        
+        .submit-btn-premium { background: linear-gradient(135deg, #3b82f6, #8b5cf6); color: white; padding: 14px 20px; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; transition: opacity 0.2s; }
+        .submit-btn-premium:hover { opacity: 0.9; }
+    </style>
+</head>
+<body>
+    <div class="dashboard-wrapper">
+        <aside class="sidebar-premium">
+            <div class="brand" style="display: flex; align-items: center; gap: 10px; font-size: 1.5rem; font-weight: bold; margin-bottom: 40px;">
+                <div class="logo-icon" style="background: #3b82f6; color: white; padding: 6px; border-radius: 8px; display: flex;"><i data-lucide="shield-check"></i></div>
+                <span>WellBeing+</span>
+            </div>
+            
+            <nav class="nav-menu" style="display: flex; flex-direction: column; gap: 8px;">
+                <a href="/checkin.html" class="nav-link" style="display: flex; gap: 10px; padding: 10px; text-decoration: none; color: var(--text-muted); border-radius: 8px;"><i data-lucide="home"></i> <span>Home Portal</span></a>
+                <a href="/dashboard.html" class="nav-link" style="display: flex; gap: 10px; padding: 10px; text-decoration: none; color: var(--text-muted); border-radius: 8px;"><i data-lucide="layout-grid"></i> <span>Dashboard</span></a>
+                <a href="/insights.html" class="nav-link" style="display: flex; gap: 10px; padding: 10px; text-decoration: none; color: var(--text-muted); border-radius: 8px;"><i data-lucide="pie-chart"></i> <span>Team Insights</span></a>
+                <a href="/resources.html" class="nav-link" style="display: flex; gap: 10px; padding: 10px; text-decoration: none; color: var(--text-muted); border-radius: 8px;"><i data-lucide="book-open"></i> <span>Resources</span></a>
+                <a href="/community.html" class="nav-link" style="display: flex; gap: 10px; padding: 10px; text-decoration: none; color: var(--text-muted); border-radius: 8px;"><i data-lucide="users"></i> <span>Community</span></a>
+                <a href="/gallery.html" class="nav-link active" style="display: flex; gap: 10px; padding: 10px; text-decoration: none; background: rgba(59, 130, 246, 0.1); color: #3b82f6; border-radius: 8px; font-weight: bold;"><i data-lucide="image"></i> <span>Action Gallery</span></a>
+                <a href="/converter.html" class="nav-link" style="display: flex; gap: 10px; padding: 10px; text-decoration: none; color: var(--text-muted); border-radius: 8px;"><i data-lucide="dollar-sign"></i> <span>Stipend Calc</span></a>
+                <a href="/feedback.html" class="nav-link" style="display: flex; gap: 10px; padding: 10px; text-decoration: none; color: var(--text-muted); border-radius: 8px;"><i data-lucide="message-square"></i> <span>Feedback</span></a>
+            </nav>
+
+            <div style="margin-top: auto;">
+                <button id="themeToggleBtn" style="background: none; border: 1px solid var(--border-color); color: var(--text-muted); width: 100%; padding: 10px; border-radius: 8px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: 15px; font-weight: 600; transition: all 0.2s;"></button>
+                <div class="sidebar-card" style="padding: 15px; background: var(--bg-main); border-radius: 8px; border: 1px solid var(--border-color);">
+                    <p style="margin: 0 0 5px 0;">Status: <span style="color: #10b981; font-weight: bold;">Secure</span></p>
+                    <div style="color: var(--text-muted); font-size: 0.8rem;">Employee Access</div>
+                </div>
+            </div>
+        </aside>
+
+        <main class="main-stage">
+            <header class="stage-header" style="margin-bottom: 30px;">
+                <div>
+                    <h1 style="font-size: 2.2rem; font-weight: 800; margin: 0 0 5px 0;">Actionable Wellness</h1>
+                    <p style="font-size: 1.1rem; color: var(--text-muted); margin: 0;">Click on any card to launch an immediate stress-reduction exercise.</p>
+                </div>
+            </header>
+
+            <div class="filter-container">
+                <button class="filter-btn active" data-filter="all">All Tools</button>
+                <button class="filter-btn" data-filter="mindfulness">Mindfulness</button>
+                <button class="filter-btn" data-filter="productivity">Productivity</button>
+                <button class="filter-btn" data-filter="support">Support & HR</button>
+            </div>
+
+            <div class="gallery-grid" id="galleryGrid">
+                
+                <div class="gallery-item" data-category="mindfulness" onclick="openModal('meditationModal')">
+                    <div class="gallery-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=800&q=80" alt="Meditation">
+                        <div class="action-overlay"><button class="launch-btn"><i data-lucide="play" size="18"></i> Start Breathing</button></div>
+                    </div>
+                    <div class="gallery-caption">
+                        <h4><i data-lucide="wind" style="color: #3b82f6;" size="20"></i> Box Breathing</h4>
+                        <p>A quick 3-minute visual breathing exercise to lower your cortisol and reset your nervous system.</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-category="productivity" onclick="openModal('audioModal')">
+                    <div class="gallery-img-wrapper">
+                        <img src="https://images.pexels.com/photos/339466/pexels-photo-339466.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Headphones">
+                        <div class="action-overlay"><button class="launch-btn"><i data-lucide="headphones" size="18"></i> Play Audio</button></div>
+                    </div>
+                    <div class="gallery-caption">
+                        <h4><i data-lucide="music" style="color: #a855f7;" size="20"></i> Deep Focus Audio</h4>
+                        <p>Launch the binaural beats player to block out office distractions and get in the zone.</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-category="productivity" onclick="openModal('pomodoroModal')">
+                    <div class="gallery-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1495364141860-b0d03eccd065?auto=format&fit=crop&w=800&q=80" alt="Clock">
+                        <div class="action-overlay"><button class="launch-btn"><i data-lucide="clock" size="18"></i> View Strategy</button></div>
+                    </div>
+                    <div class="gallery-caption">
+                        <h4><i data-lucide="timer" style="color: #f59e0b;" size="20"></i> Workload Management</h4>
+                        <p>Feeling overwhelmed? Use these immediate strategies to push back on tasks and timebox your day.</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-category="support" onclick="openModal('policyModal')">
+                    <div class="gallery-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&w=800&q=80" alt="Workspace">
+                        <div class="action-overlay"><button class="launch-btn"><i data-lucide="file-text" size="18"></i> View Policy</button></div>
+                    </div>
+                    <div class="gallery-caption">
+                        <h4><i data-lucide="calendar" style="color: #10b981;" size="20"></i> Step Away</h4>
+                        <p>Review your rights regarding no-questions-asked mental health days and PTO to recover from burnout.</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-category="support" onclick="openModal('eapModal')">
+                    <div class="gallery-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&w=800&q=80" alt="Counseling">
+                        <div class="action-overlay"><button class="launch-btn"><i data-lucide="heart-handshake" size="18"></i> Connect</button></div>
+                    </div>
+                    <div class="gallery-caption">
+                        <h4><i data-lucide="user-plus" style="color: #ec4899;" size="20"></i> EAP Counseling</h4>
+                        <p>Instantly book one of your 6 free, fully confidential counseling sessions with a licensed therapist.</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-category="support" onclick="openModal('grievanceModal')">
+                    <div class="gallery-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=800&q=80" alt="HR Papers">
+                        <div class="action-overlay"><button class="launch-btn" style="background: #ef4444;"><i data-lucide="shield-alert" size="18"></i> Report Toxicity</button></div>
+                    </div>
+                    <div class="gallery-caption">
+                        <h4><i data-lucide="alert-triangle" style="color: #ef4444;" size="20"></i> HR Grievance</h4>
+                        <p>Is your stress caused by a toxic environment? Open a direct, secure line to the Ethics Committee.</p>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+    
+    <div class="modal-overlay" id="meditationModal">
+        <div class="modal-content" style="text-align: center;">
+            <button class="close-btn" onclick="closeModal('meditationModal'); stopBreathing(); event.stopPropagation();"><i data-lucide="x"></i></button>
+            <h2 style="margin-top: 0;">Box Breathing</h2>
+            <p>Follow the circle to reset your nervous system.</p>
+            <div id="breathCircle" class="breathing-circle">Ready</div>
+            <button onclick="startBreathing()" id="breathBtn" class="submit-btn-premium" style="width: 100%; padding: 14px; border-radius: 12px; margin-top: 20px;">Begin Exercise</button>
+        </div>
+    </div>
+    
+    <div class="modal-overlay" id="audioModal">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeModal('audioModal'); event.stopPropagation();"><i data-lucide="x"></i></button>
+            <div style="display: flex; gap: 15px; align-items: center; margin-bottom: 20px;">
+                <div style="background: rgba(59, 130, 246, 0.1); color: #3b82f6; padding: 10px; border-radius: 10px;"><i data-lucide="headphones"></i></div>
+                <h2 style="margin: 0;">Deep Focus Audio</h2>
+            </div>
+            <div style="background: var(--bg-main); padding: 20px; border-radius: 12px; border: 1px solid var(--border-color); text-align: center;">
+                <p style="margin-bottom: 20px;">Curated binaural beats to block out distractions and enhance concentration.</p>
+                <div style="background: var(--border-color); height: 10px; border-radius: 5px; margin-bottom: 20px; overflow: hidden;">
+                    <div style="background: #3b82f6; width: 45%; height: 100%;"></div>
+                </div>
+                <div style="display: flex; justify-content: center; gap: 20px; color: #3b82f6;">
+                    <i data-lucide="skip-back" size="24" style="cursor: pointer;"></i>
+                    <i data-lucide="play-circle" size="32" style="cursor: pointer;"></i>
+                    <i data-lucide="skip-forward" size="24" style="cursor: pointer;"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="pomodoroModal">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeModal('pomodoroModal'); event.stopPropagation();"><i data-lucide="x"></i></button>
+            <div style="display: flex; gap: 15px; align-items: center; margin-bottom: 20px;">
+                <div style="background: rgba(245, 158, 11, 0.1); color: #f59e0b; padding: 10px; border-radius: 10px;"><i data-lucide="clock"></i></div>
+                <h2 style="margin: 0;">Workload Management</h2>
+            </div>
+            <div style="background: var(--bg-main); padding: 20px; border-radius: 12px; border: 1px solid var(--border-color); line-height: 1.7;">
+                <h4>The Pomodoro Technique</h4>
+                <p>Work intensely for 25 minutes, then force yourself to step away from the desk for 5 minutes. Repeat.</p>
+                <h4>Pushing Back Confidently</h4>
+                <p>It is acceptable to tell your manager: <i>"I can take on this new task, but it means [Old Task] will be delayed. Which is the priority?"</i></p>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="policyModal">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeModal('policyModal'); event.stopPropagation();"><i data-lucide="x"></i></button>
+            <div style="display: flex; gap: 15px; align-items: center; margin-bottom: 20px;">
+                <div style="background: rgba(16, 185, 129, 0.1); color: #10b981; padding: 10px; border-radius: 10px;"><i data-lucide="file-text"></i></div>
+                <h2 style="margin: 0;">Mental Health PTO</h2>
+            </div>
+            <div style="background: var(--bg-main); padding: 20px; border-radius: 12px; border: 1px solid var(--border-color); line-height: 1.7;">
+                <p>All employees are entitled to 4 dedicated "Mental Health Days" per calendar year. No advanced approval, justification, or medical note is required to use these.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="eapModal">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeModal('eapModal'); event.stopPropagation();"><i data-lucide="x"></i></button>
+            <div style="display: flex; gap: 15px; align-items: center; margin-bottom: 20px;">
+                <div style="background: rgba(168, 85, 247, 0.1); color: #a855f7; padding: 10px; border-radius: 10px;"><i data-lucide="heart-handshake"></i></div>
+                <h2 style="margin: 0;">Employee Assistance Program</h2>
+            </div>
+            <div style="background: var(--bg-main); padding: 20px; border-radius: 12px; border: 1px solid var(--border-color); line-height: 1.7;">
+                <p>Our EAP provides you with up to 6 free, fully confidential counseling sessions with a licensed therapist per year.</p>
+                <button class="submit-btn-premium" style="width: 100%; margin-top: 15px;">Book a Session Now</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="grievanceModal">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeModal('grievanceModal'); event.stopPropagation();"><i data-lucide="x"></i></button>
+            <div style="display: flex; gap: 15px; align-items: center; margin-bottom: 20px;">
+                <div style="background: rgba(239, 68, 68, 0.1); color: #ef4444; padding: 10px; border-radius: 10px;"><i data-lucide="shield-alert"></i></div>
+                <h2 style="margin: 0;">File a Grievance</h2>
+            </div>
+            <div style="background: var(--bg-main); padding: 20px; border-radius: 12px; border: 1px solid var(--border-color); line-height: 1.7;">
+                <p>WellBeing+ takes workplace toxicity seriously. You can file a direct report to the Ethics Committee anonymously.</p>
+                <a href="/feedback.html" style="text-decoration: none;">
+                    <button class="submit-btn-premium" style="width: 100%; margin-top: 15px; background: #ef4444;">Proceed to Secure Form</button>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        lucide.createIcons();
+
+        // --- Dark Mode System ---
+        const themeBtn = document.getElementById('themeToggleBtn');
+        function updateThemeUI(theme) {
+            themeBtn.innerHTML = theme === 'dark' ? `<i data-lucide="sun"></i> <span>Light Mode</span>` : `<i data-lucide="moon"></i> <span>Dark Mode</span>`;
+            lucide.createIcons();
+        }
+        const currentTheme = localStorage.getItem('theme') || 'light';
+        if (currentTheme === 'dark') { document.documentElement.setAttribute('data-theme', 'dark'); }
+        updateThemeUI(currentTheme);
+
+        themeBtn.addEventListener('click', () => {
+            let targetTheme = document.documentElement.getAttribute('data-theme') !== 'dark' ? 'dark' : 'light';
+            document.documentElement.setAttribute('data-theme', targetTheme);
+            localStorage.setItem('theme', targetTheme);
+            updateThemeUI(targetTheme);
+        });
+
+        // --- Category Filtering ---
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const galleryItems = document.querySelectorAll('.gallery-item');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                
+                const filterValue = btn.getAttribute('data-filter');
+                
+                galleryItems.forEach(item => {
+                    if (filterValue === 'all' || item.getAttribute('data-category') === filterValue) {
+                        item.classList.remove('hide');
+                    } else {
+                        item.classList.add('hide');
+                    }
+                });
+            });
+        });
+
+        // --- Modal Control System ---
+        function openModal(id) { 
+            document.getElementById(id).classList.add('active'); 
+        }
+        
+        function closeModal(id) { 
+            document.getElementById(id).classList.remove('active'); 
+        }
+
+        // Close modal if clicking the background overlay
+        document.querySelectorAll('.modal-overlay').forEach(overlay => {
+            overlay.addEventListener('click', function(e) {
+                if (e.target === this) {
+                    this.classList.remove('active');
+                    stopBreathing(); // Failsafe stop for meditation
+                }
+            });
+        });
+
+        // --- Breathing Logic ---
+        let breathInterval;
+        function startBreathing() {
+            const circle = document.getElementById('breathCircle'); 
+            const btn = document.getElementById('breathBtn'); 
+            btn.style.display = 'none';
+            
+            function breathCycle() { 
+                circle.innerText = "Inhale"; 
+                circle.className = "breathing-circle breathe-in"; 
+                setTimeout(() => { circle.innerText = "Hold"; circle.className = "breathing-circle breathe-hold"; }, 4000); 
+                setTimeout(() => { circle.innerText = "Exhale"; circle.className = "breathing-circle breathe-out"; }, 8000); 
+            }
+            breathCycle(); 
+            breathInterval = setInterval(breathCycle, 12000); 
+        }
+        
+        function stopBreathing() { 
+            clearInterval(breathInterval); 
+            const circle = document.getElementById('breathCircle'); 
+            const btn = document.getElementById('breathBtn'); 
+            if(circle && btn) {
+                circle.innerText = "Ready"; 
+                circle.className = "breathing-circle"; 
+                btn.style.display = 'block'; 
+            }
+        }
+    </script>
+</body>
+</html>

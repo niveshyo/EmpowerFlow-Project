@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EmpowerFlow | Secure Login</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <style>
+        :root { --bg-main: #f8fafc; --bg-card: #ffffff; --text-main: #0f172a; --text-muted: #64748b; --border-color: #e2e8f0; --accent: #3b82f6; }
+        [data-theme="dark"] { --bg-main: #0f172a; --bg-card: #1e293b; --text-main: #f8fafc; --text-muted: #94a3b8; --border-color: #334155; }
+        
+        body { margin: 0; font-family: 'Inter', sans-serif; background: var(--bg-main); color: var(--text-main); height: 100vh; overflow: hidden; display: flex; }
+        
+        .login-left { flex: 1; display: flex; flex-direction: column; padding: 40px; position: relative; background: var(--bg-main); }
+        .login-right { flex: 1; background: url('https://images.unsplash.com/photo-1497215728101-856f4ea42174?auto=format&fit=crop&w=1200&q=80') center/cover; position: relative; display: flex; align-items: flex-end; padding: 60px; }
+        .login-right::before { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(to bottom, rgba(15, 23, 42, 0.2), rgba(15, 23, 42, 0.9)); }
+        
+        .image-caption { position: relative; z-index: 1; color: white; }
+        .image-caption h2 { font-size: 2.5rem; margin: 0 0 10px 0; font-weight: 800; }
+        .image-caption p { font-size: 1.1rem; opacity: 0.9; margin: 0; max-width: 400px; line-height: 1.6; }
+
+        .form-wrapper { max-width: 400px; width: 100%; margin: auto; }
+        .brand-header { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.5rem; color: var(--text-main); text-decoration: none; margin-bottom: 50px; }
+        
+        h1 { font-size: 2rem; margin: 0 0 10px 0; font-weight: 800; }
+        .subtitle { color: var(--text-muted); margin: 0 0 40px 0; font-size: 1rem; }
+
+        .input-group { margin-bottom: 25px; }
+        .input-group label { display: block; font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; color: var(--text-main); }
+        .input-wrapper { position: relative; display: flex; align-items: center; }
+        .input-wrapper i { position: absolute; left: 15px; color: var(--text-muted); }
+        
+        /* Fixes ugly browser autofill background */
+        input:-webkit-autofill { -webkit-box-shadow: 0 0 0 30px var(--bg-card) inset !important; -webkit-text-fill-color: var(--text-main) !important; }
+        .input-wrapper input { width: 100%; padding: 15px 15px 15px 45px; border-radius: 12px; border: 1px solid var(--border-color); background: var(--bg-card); color: var(--text-main); font-size: 1rem; outline: none; transition: border-color 0.2s; box-sizing: border-box; }
+        .input-wrapper input:focus { border-color: var(--accent); }
+
+        .btn-primary { width: 100%; background: var(--accent); color: white; border: none; padding: 16px; border-radius: 12px; font-weight: 700; font-size: 1.05rem; cursor: pointer; transition: all 0.2s; display: flex; justify-content: center; align-items: center; gap: 10px; box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3); }
+        .btn-primary:hover { background: #2563eb; transform: translateY(-2px); box-shadow: 0 6px 20px rgba(59, 130, 246, 0.4); }
+
+        .theme-toggle { position: absolute; top: 40px; right: 40px; background: var(--bg-card); border: 1px solid var(--border-color); color: var(--text-muted); padding: 10px; border-radius: 50%; cursor: pointer; display: flex; transition: all 0.2s; }
+        .theme-toggle:hover { color: var(--text-main); border-color: var(--text-main); }
+
+        .helper-text { text-align: center; margin-top: 30px; font-size: 0.9rem; color: var(--text-muted); }
+        .helper-text a { color: var(--accent); text-decoration: none; font-weight: 600; }
+
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+        .spin { animation: spin 1s linear infinite; }
+
+        @media (max-width: 768px) { .login-right { display: none; } .login-left { padding: 30px 20px; } .theme-toggle { top: 20px; right: 20px; } }
+    </style>
+</head>
+<body>
+    <div class="login-left">
+        <button id="themeToggleBtn" class="theme-toggle"></button>
+
+        <a href="/" class="brand-header">
+            <div style="background: var(--accent); color: white; padding: 8px; border-radius: 10px; display: flex;"><i data-lucide="shield-check"></i></div>
+            EmpowerFlow
+        </a>
+
+        <div class="form-wrapper">
+            <h1>Welcome back.</h1>
+            <p class="subtitle">Enter your credentials to access your portal.</p>
+
+            <form id="loginForm">
+                <div class="input-group">
+                    <label>Employee ID</label>
+                    <div class="input-wrapper">
+                        <i data-lucide="user" size="18"></i>
+                        <input type="text" id="empId" placeholder="e.g. EMP-204" required>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>Secure Password</label>
+                    <div class="input-wrapper">
+                        <i data-lucide="lock" size="18"></i>
+                        <input type="password" id="password" placeholder="••••••••" required>
+                    </div>
+                </div>
+
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; font-size: 0.9rem;">
+                    <label style="display: flex; align-items: center; gap: 8px; color: var(--text-muted); cursor: pointer; font-weight: 500;">
+                        <input type="checkbox" style="accent-color: var(--accent);"> Remember me
+                    </label>
+                    <a href="#" style="color: var(--accent); text-decoration: none; font-weight: 600;">Forgot Password?</a>
+                </div>
+
+                <button type="submit" class="btn-primary" id="submitBtn">
+                    Sign In <i data-lucide="arrow-right" size="18"></i>
+                </button>
+            </form>
+
+            <div style="margin-top: 40px; padding: 15px; background: rgba(59, 130, 246, 0.1); border: 1px dashed var(--accent); border-radius: 12px; font-size: 0.8rem; color: var(--text-muted); text-align: center;">
+                <strong>Testing Hint:</strong><br>
+                Type <strong>admin123</strong> to view Admin Dashboard.<br>
+                Type anything else to access your Personal Portal.
+            </div>
+        </div>
+    </div>
+
+    <div class="login-right">
+        <div class="image-caption">
+            <h2>Your workload,<br>balanced.</h2>
+            <p>EmpowerFlow connects you to the resources you need to stay focused, healthy, and engaged throughout your workday.</p>
+        </div>
+    </div>
+
+    <script>
+        lucide.createIcons();
+
+        const themeBtn = document.getElementById('themeToggleBtn');
+        function updateThemeUI(theme) { themeBtn.innerHTML = theme === 'dark' ? `<i data-lucide="sun"></i>` : `<i data-lucide="moon"></i>`; lucide.createIcons(); }
+        const currentTheme = localStorage.getItem('theme') || 'light';
+        if (currentTheme === 'dark') { document.documentElement.setAttribute('data-theme', 'dark'); }
+        updateThemeUI(currentTheme);
+
+        themeBtn.addEventListener('click', () => {
+            let targetTheme = document.documentElement.getAttribute('data-theme') !== 'dark' ? 'dark' : 'light';
+            document.documentElement.setAttribute('data-theme', targetTheme); localStorage.setItem('theme', targetTheme); updateThemeUI(targetTheme);
+        });
+
+        // --- ENHANCED AUTHENTICATION UX ---
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault(); 
+            
+            const empId = document.getElementById('empId').value;
+            const pwd = document.getElementById('password').value;
+            const btn = document.getElementById('submitBtn');
+            
+            // 1. Visual Loading State
+            btn.innerHTML = `Authenticating <i data-lucide="loader" class="spin"></i>`;
+            btn.style.opacity = '0.8';
+            btn.style.cursor = 'not-allowed';
+            lucide.createIcons();
+
+            // 2. Simulated Server Delay (1.2 seconds)
+            setTimeout(() => {
+                if(pwd === 'admin123') {
+                    this.action = '/auth';
+                    this.method = 'POST';
+                    document.getElementById('password').setAttribute('name', 'password');
+                    this.submit();
+                } else {
+                    // 3. Save User Session to LocalStorage
+                    localStorage.setItem('empFlow_user', empId);
+                    window.location.href = '/checkin.html';
+                }
+            }, 1200); 
+        });
+    </script>
+</body>
+</html>

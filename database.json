@@ -1,0 +1,162 @@
+[
+  {
+    "id": "1712044800000",
+    "empId": "nivesh",
+    "journal": "Starting the month strong! Feeling very productive and clear on my goals.",
+    "score": 2,
+    "reason": "Thriving",
+    "timestamp": "2026-04-02T09:15:00.000Z"
+  },
+  {
+    "id": "1712134800000",
+    "empId": "rahul",
+    "journal": "Good progress on the frontend components today.",
+    "score": 3,
+    "reason": "Thriving",
+    "timestamp": "2026-04-03T10:30:00.000Z"
+  },
+  {
+    "id": "1712311200000",
+    "empId": "piyush",
+    "journal": "A bit tired today. Too many back-to-back meetings are draining my energy.",
+    "score": 6,
+    "reason": "Meeting Fatigue",
+    "timestamp": "2026-04-05T14:45:00.000Z"
+  },
+  {
+    "id": "1712574000000",
+    "empId": "aryan",
+    "journal": "Normal day. Just grinding through my regular ticket queue.",
+    "score": 5,
+    "reason": "General",
+    "timestamp": "2026-04-08T11:20:00.000Z"
+  },
+  {
+    "id": "1712750400000",
+    "empId": "sneha",
+    "journal": "The sprint deadline is approaching fast and I am genuinely stressed about finishing on time.",
+    "score": 8,
+    "reason": "Workload",
+    "timestamp": "2026-04-10T16:10:00.000Z"
+  },
+  {
+    "id": "1712916000000",
+    "empId": "nivesh",
+    "journal": "Got the database connection working flawlessly! Very satisfying.",
+    "score": 3,
+    "reason": "Thriving",
+    "timestamp": "2026-04-12T13:05:00.000Z"
+  },
+  {
+    "id": "1713092400000",
+    "empId": "admin",
+    "journal": "Routine system checks completed. Server loads are normal.",
+    "score": 5,
+    "reason": "General",
+    "timestamp": "2026-04-14T08:00:00.000Z"
+  },
+  {
+    "id": "1713182400000",
+    "empId": "rahul",
+    "journal": "Struggling with some nasty CSS bugs. It's getting a bit frustrating.",
+    "score": 7,
+    "reason": "Workload",
+    "timestamp": "2026-04-15T15:30:00.000Z"
+  },
+  {
+    "id": "1713355200000",
+    "empId": "piyush",
+    "journal": "Completely overwhelmed with the new client requests. I don't have enough hours in the day.",
+    "score": 9,
+    "reason": "Workload",
+    "timestamp": "2026-04-17T17:45:00.000Z"
+  },
+  {
+    "id": "1713438000000",
+    "empId": "sneha",
+    "journal": "Managing better today, but I definitely need the weekend to recover.",
+    "score": 6,
+    "reason": "General",
+    "timestamp": "2026-04-18T10:15:00.000Z"
+  },
+  {
+    "id": "1713607200000",
+    "empId": "nivesh",
+    "journal": "Had a great sync with the team. Everyone is on the same page.",
+    "score": 2,
+    "reason": "Team Dynamics",
+    "timestamp": "2026-04-20T11:50:00.000Z"
+  },
+  {
+    "id": "1713783600000",
+    "empId": "aryan",
+    "journal": "Too many context switches today. Hard to focus on deep work.",
+    "score": 8,
+    "reason": "Workload",
+    "timestamp": "2026-04-22T14:20:00.000Z"
+  },
+  {
+    "id": "1713956400000",
+    "empId": "rahul",
+    "journal": "Neutral day. Nothing bad, nothing exceptionally good.",
+    "score": 5,
+    "reason": "General",
+    "timestamp": "2026-04-24T09:40:00.000Z"
+  },
+  {
+    "id": "1714039200000",
+    "empId": "admin",
+    "journal": "Deployment successful. No downtime observed.",
+    "score": 2,
+    "reason": "Thriving",
+    "timestamp": "2026-04-25T08:15:00.000Z"
+  },
+  {
+    "id": "1714125600000",
+    "empId": "piyush",
+    "journal": "Slept poorly last night. Finding it really hard to concentrate on the screen.",
+    "score": 7,
+    "reason": "Health",
+    "timestamp": "2026-04-26T10:05:00.000Z"
+  },
+  {
+    "id": "1714212000000",
+    "empId": "sneha",
+    "journal": "Finished all my tasks early! Going to use the rest of the day for learning.",
+    "score": 3,
+    "reason": "Thriving",
+    "timestamp": "2026-04-27T15:10:00.000Z"
+  },
+  {
+    "id": "1714298400000",
+    "empId": "nivesh",
+    "journal": "The UI updates look amazing. Really proud of how this project is coming together.",
+    "score": 1,
+    "reason": "Thriving",
+    "timestamp": "2026-04-28T11:30:00.000Z"
+  },
+  {
+    "id": "1714384800000",
+    "empId": "rahul",
+    "journal": "Critical bug found in production. Dropped everything to fix it. Very stressed.",
+    "score": 9,
+    "reason": "Workload",
+    "timestamp": "2026-04-29T14:45:00.000Z"
+  },
+  {
+    "id": "1714392000000",
+    "empId": "aryan",
+    "journal": "Helping Rahul debug the production issue. It's pretty tense in the chat right now.",
+    "score": 7,
+    "reason": "Team Dynamics",
+    "timestamp": "2026-04-29T16:45:00.000Z"
+  },
+  {
+    "id": "1714471200000",
+    "empId": "piyush",
+    "journal": "Things are finally calming down after yesterday's fire drill.",
+    "score": 5,
+    "reason": "General",
+    "timestamp": "2026-04-30T10:00:00.000Z"
+  }
+]

@@ -1,0 +1,42 @@
+[
+  {
+    "id": "fb_101",
+    "submittedBy": "rahul",
+    "date": "4/29/2026",
+    "category": "Feature Request",
+    "message": "Can we get a Slack or Microsoft Teams integration? It would be great if the daily check-in bot just messaged us there instead of having to log into the portal.",
+    "status": "Under Review"
+  },
+  {
+    "id": "fb_102",
+    "submittedBy": "Anonymous",
+    "date": "4/27/2026",
+    "category": "HR Grievance",
+    "message": "The expectations for weekend work on the current project are becoming toxic. We need leadership to step in and reset client deadlines.",
+    "status": "Escalated to HR"
+  },
+  {
+    "id": "fb_103",
+    "submittedBy": "piyush",
+    "date": "4/24/2026",
+    "category": "Bug Report",
+    "message": "The 'Stipend Calc' page isn't updating the total when I type in the hours on mobile. Works fine on desktop though.",
+    "status": "Resolved"
+  },
+  {
+    "id": "fb_104",
+    "submittedBy": "sneha",
+    "date": "4/22/2026",
+    "category": "General Feedback",
+    "message": "Just wanted to say the new Dark Mode looks incredibly sleek. Much easier on the eyes during late-night deployments.",
+    "status": "Closed"
+  },
+  {
+    "id": "fb_105",
+    "submittedBy": "aryan",
+    "date": "4/15/2026",
+    "category": "Content Request",
+    "message": "Could we add more vegetarian options to the 'Healthy Meals' section in the resources tab?",
+    "status": "Open"
+  }
+]

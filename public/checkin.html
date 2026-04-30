@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EmpowerFlow | Check-in</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script>
+        if (!localStorage.getItem('empFlow_user')) {
+            window.location.replace('/login.html');
+        }
+    </script>
+
+    <style>
+        :root { --bg-main: #f8fafc; --bg-card: #ffffff; --text-main: #0f172a; --text-muted: #64748b; --border-color: #e2e8f0; }
+        [data-theme="dark"] { --bg-main: #0f172a; --bg-card: #1e293b; --text-main: #f8fafc; --text-muted: #94a3b8; --border-color: #334155; }
+        
+        body { background: var(--bg-main) !important; color: var(--text-main) !important; transition: all 0.3s ease; }
+        
+        [data-theme="dark"] .glass-panel, [data-theme="dark"] .sidebar-premium, [data-theme="dark"] .sidebar-card, [data-theme="dark"] textarea { 
+            background: var(--bg-card) !important; border-color: var(--border-color) !important; color: var(--text-main) !important; 
+        }
+
+        [data-theme="dark"] h1, [data-theme="dark"] h2, [data-theme="dark"] .nav-link span, [data-theme="dark"] .brand span { color: var(--text-main) !important; }
+        [data-theme="dark"] p, [data-theme="dark"] label { color: var(--text-muted) !important; }
+        [data-theme="dark"] .nav-link:hover { background: #334155 !important; }
+    </style>
+</head>
+<body>
+    <div class="dashboard-wrapper">
+        <aside class="sidebar-premium">
+            <div class="brand"><div class="logo-icon"><i data-lucide="shield-check"></i></div><span>EmpowerFlow</span></div>
+            
+            <nav class="nav-menu">
+                <a href="/checkin.html" class="nav-link active"><i data-lucide="home"></i> <span>Home Portal</span></a>
+                <a href="/dashboard" class="nav-link"><i data-lucide="layout-grid"></i> <span>Dashboard</span></a>
+                <a href="/insights" class="nav-link"><i data-lucide="pie-chart"></i> <span>Team Insights</span></a>
+                <a href="/resources" class="nav-link"><i data-lucide="book-open"></i> <span>Resources</span></a>
+                <a href="/community" class="nav-link"><i data-lucide="users"></i> <span>Community</span></a>
+                <a href="/gallery.html" class="nav-link"><i data-lucide="image"></i> <span>Gallery</span></a>
+                <a href="/converter.html" class="nav-link"><i data-lucide="dollar-sign"></i> <span>Stipend Calc</span></a>
+                <a href="/feedback" class="nav-link"><i data-lucide="message-square"></i> <span>Feedback</span></a>
+            </nav>
+
+            <div style="margin-top: auto;">
+                <button id="themeToggleBtn" style="background: none; border: 1px solid var(--border-color); color: var(--text-muted); width: 100%; padding: 10px; border-radius: 8px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: 15px;"></button>
+                <div class="sidebar-card"><p>Status: <span style="color: #10b981;">Secure</span></p><div style="color: var(--text-muted);">Employee Access</div></div>
+            </div>
+        </aside>
+
+        <main class="main-stage">
+            <header style="margin-bottom: 40px;">
+                <h1 id="userGreeting" style="font-size: 2.2rem; margin-bottom: 5px;">Good Morning.</h1>
+                <p style="color: var(--text-muted);">Complete your daily check-in to unlock your dashboard.</p>
+            </header>
+            
+            <div class="glass-panel" style="padding: 40px; max-width: 700px;">
+                <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 25px;">
+                    <div style="width: 50px; height: 50px; background: rgba(59, 130, 246, 0.1); color: #3b82f6; border-radius: 12px; display: flex; align-items: center; justify-content: center;"><i data-lucide="brain-circuit"></i></div>
+                    <h2 style="margin: 0;">AI Sentiment Check-in</h2>
+                </div>
+                
+                <form action="/submit" method="POST">
+                    <input type="hidden" name="empId" id="hiddenEmpId" value="Anonymous">
+                    
+                    <textarea name="journal" id="journalInput" rows="5" placeholder="I'm feeling..." style="width: 100%; padding: 15px; border-radius: 12px; border: 1px solid var(--border-color); background: var(--bg-main); outline: none; resize: none; box-sizing: border-box;" required></textarea>
+                    
+                    <div style="display: flex; justify-content: space-between; margin-top: 8px; margin-bottom: 20px;">
+                        <span style="font-size: 0.8rem; color: #3b82f6;"><i data-lucide="lock" size="12"></i> Secure & Encrypted</span>
+                        <span id="charCount" style="font-size: 0.8rem; color: var(--text-muted);">0 / 280 characters</span>
+                    </div>
+                    
+                    <button type="submit" class="submit-btn-premium" style="width: 100%; padding: 16px; display: flex; justify-content: center; gap: 10px;">Analyze Sentiment <i data-lucide="arrow-right"></i></button>
+                </form>
+            </div>
+        </main>
+    </div>
+    
+    <script>
+        lucide.createIcons();
+        
+        // --- SESSION LOGIC ---
+        const currentUser = localStorage.getItem('empFlow_user');
+        if(currentUser) { 
+            document.getElementById('userGreeting').innerText = `Good Morning, ${currentUser}.`; 
+            document.getElementById('hiddenEmpId').value = currentUser; 
+        }
+        
+        // --- DARK MODE LOGIC ---
+        const currentTheme = localStorage.getItem('theme') || 'light'; 
+        if (currentTheme === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+        
+        const themeBtn = document.getElementById('themeToggleBtn');
+        function updateThemeUI(theme) { 
+            themeBtn.innerHTML = theme === 'dark' ? `<i data-lucide="sun"></i> <span>Light Mode</span>` : `<i data-lucide="moon"></i> <span>Dark Mode</span>`; 
+            lucide.createIcons(); 
+        }
+        updateThemeUI(currentTheme);
+        
+        themeBtn.addEventListener('click', () => { 
+            let targetTheme = document.documentElement.getAttribute('data-theme') !== 'dark' ? 'dark' : 'light'; 
+            document.documentElement.setAttribute('data-theme', targetTheme); 
+            localStorage.setItem('theme', targetTheme); 
+            updateThemeUI(targetTheme); 
+        });
+        
+        // --- ASSIGNMENT 5: CHARACTER COUNTER LOGIC ---
+        document.getElementById('journalInput').addEventListener('input', function() { 
+            const len = this.value.length; 
+            const display = document.getElementById('charCount'); 
+            display.innerText = `${len} / 280 characters`; 
+            display.style.color = len > 280 ? '#ef4444' : 'var(--text-muted)'; 
+        });
+    </script>
+</body>
+</html>`
